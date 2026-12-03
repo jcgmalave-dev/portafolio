@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
+
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PL602DMFLZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-PL602DMFLZ');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PeopleCore HR | Asistencia, Nómina y Vacaciones (Laravel + Filament v3)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -34,45 +46,78 @@
         }
     </script>
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
 
     <!-- ===================================================================== -->
     <!-- BARRA SUPERIOR: ROL (JEFATURA RRHH VS EMPLEADO) + RELOJ EN VIVO       -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <header
+        class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Marca -->
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-hr-400 to-hr-600 text-slate-950 font-mono font-black text-xs flex items-center justify-center shadow-sm">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-hr-400 to-hr-600 text-slate-950 font-mono font-black text-xs flex items-center justify-center shadow-sm">
                     HR
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight">People<span class="text-hr-500">Core</span> HR</span>
-                        <span class="hidden lg:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-hr-500/10 text-hr-500 border border-hr-500/20">Laravel • Filament v3 • PostgreSQL</span>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight">People<span
+                                class="text-hr-500">Core</span> HR</span>
+                        <span
+                            class="hidden lg:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-hr-500/10 text-hr-500 border border-hr-500/20">Laravel
+                            • Filament v3 • PostgreSQL</span>
                     </div>
                 </div>
             </div>
 
             <!-- Selector de Rol RBAC (Jefatura RRHH vs Colaborador) -->
             <div class="flex items-center gap-2">
-                <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-850 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                <div
+                    class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-850 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                     <span class="hidden sm:inline text-slate-400">Sesión:</span>
-                    <select id="hr-role-select" onchange="switchHrRole()" class="bg-transparent font-bold text-hr-500 outline-none cursor-pointer">
-                        <option value="manager" class="bg-white dark:bg-slate-900">👔 Jefatura RRHH (Aprobador & Nómina)</option>
-                        <option value="employee" class="bg-white dark:bg-slate-900">👩‍💻 Colaborador (Autogestión)</option>
+                    <select id="hr-role-select" onchange="switchHrRole()"
+                        class="bg-transparent font-bold text-hr-500 outline-none cursor-pointer">
+                        <option value="manager" class="bg-white dark:bg-slate-900">👔 Jefatura RRHH (Aprobador & Nómina)
+                        </option>
+                        <option value="employee" class="bg-white dark:bg-slate-900">👩‍💻 Colaborador (Autogestión)
+                        </option>
                     </select>
                 </div>
 
-                <button onclick="document.documentElement.classList.toggle('dark')" title="Alternar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <button onclick="document.documentElement.classList.toggle('dark')" title="Alternar tema"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -81,17 +126,22 @@
         <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto">
                 <div class="flex items-center gap-1.5 text-xs font-bold whitespace-nowrap">
-                    <button onclick="switchHrTab('attendance')" id="htab-attendance" class="px-3.5 py-1.5 rounded-xl bg-hr-500 text-slate-950 font-extrabold transition-colors">
+                    <button onclick="switchHrTab('attendance')" id="htab-attendance"
+                        class="px-3.5 py-1.5 rounded-xl bg-hr-500 text-slate-950 font-extrabold transition-colors">
                         ⏱️ Control de Asistencia
                     </button>
-                    <button onclick="switchHrTab('leaves')" id="htab-leaves" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+                    <button onclick="switchHrTab('leaves')" id="htab-leaves"
+                        class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
                         <span>🌴 Vacaciones & Permisos</span>
-                        <span id="pending-leaves-badge" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">0</span>
+                        <span id="pending-leaves-badge"
+                            class="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">0</span>
                     </button>
-                    <button onclick="switchHrTab('payroll')" id="htab-payroll" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <button onclick="switchHrTab('payroll')" id="htab-payroll"
+                        class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
                         💵 Nómina & Recibos
                     </button>
-                    <button onclick="switchHrTab('directory')" id="htab-directory" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <button onclick="switchHrTab('directory')" id="htab-directory"
+                        class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
                         🏢 Directorio por Departamento
                     </button>
                 </div>
@@ -105,25 +155,29 @@
     <!-- MÓDULO 1: CONTROL DE ASISTENCIA (MARCAJE ENTRADA / SALIDA)            -->
     <!-- ===================================================================== -->
     <main id="view-attendance" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        
+
         <!-- KPIs de Asistencia -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Plantilla Activa</span>
                 <p id="kpi-total-staff" class="text-2xl sm:text-3xl font-black mt-1">6</p>
                 <span class="text-[11px] text-slate-400">4 departamentos</span>
             </div>
-            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Presentes Hoy</span>
                 <p id="kpi-present-today" class="text-2xl sm:text-3xl font-black text-emerald-500 mt-1">0</p>
                 <span class="text-[11px] text-emerald-500 font-semibold">Jornada en curso</span>
             </div>
-            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">En Vacaciones / Permiso</span>
                 <p id="kpi-on-leave" class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">1</p>
                 <span class="text-[11px] text-slate-400">Aprobado por jefatura</span>
             </div>
-            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Puntualidad Mensual</span>
                 <p class="text-2xl sm:text-3xl font-black text-hr-500 mt-1">96.8%</p>
                 <span class="text-[11px] text-slate-400">Meta corporativa: 95%</span>
@@ -132,48 +186,59 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <!-- Reloj Biométrico / Web Clock-In (5 cols) -->
-            <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div
+                class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-hr-500/10 text-hr-500 border border-hr-500/20">Terminal Web de Marcaje</span>
+                    <span
+                        class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-hr-500/10 text-hr-500 border border-hr-500/20">Terminal
+                        Web de Marcaje</span>
                     <span class="text-[11px] font-mono text-emerald-500">● IP Corporativa OK</span>
                 </div>
                 <div>
                     <h2 class="text-lg font-extrabold">Registro de Entrada y Salida</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecciona un colaborador para registrar su marcaje con marca de tiempo y cálculo de horas.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecciona un colaborador para
+                        registrar su marcaje con marca de tiempo y cálculo de horas.</p>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">Colaborador</label>
-                    <select id="clock-employee-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none"></select>
+                    <select id="clock-employee-select"
+                        class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none"></select>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 pt-1">
-                    <button onclick="registerClockEvent('in')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm transition-colors">
+                    <button onclick="registerClockEvent('in')"
+                        class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm transition-colors">
                         ▶ Marcar Entrada
                     </button>
-                    <button onclick="registerClockEvent('out')" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow-sm transition-colors">
+                    <button onclick="registerClockEvent('out')"
+                        class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow-sm transition-colors">
                         ⏹ Marcar Salida
                     </button>
                 </div>
             </div>
 
             <!-- Tabla de Asistencia del Día (7 cols) -->
-            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div
+                class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div
+                    class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <h3 class="font-bold text-base">Bitácora de Asistencia (Hoy)</h3>
                     <span class="text-xs font-mono text-slate-400">Turno 08:00 AM - 05:00 PM</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                            <tr
+                                class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
                                 <th class="py-3 px-4">Colaborador</th>
                                 <th class="py-3 px-4">Entrada</th>
                                 <th class="py-3 px-4">Salida</th>
                                 <th class="py-3 px-4">Estatus</th>
                             </tr>
                         </thead>
-                        <tbody id="attendance-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                        <tbody id="attendance-table-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -187,18 +252,22 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Vacaciones y Permisos</h1>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" id="leaves-subtitle">Flujo de solicitudes con validación de saldo de días y aprobación de jefatura.</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" id="leaves-subtitle">Flujo de
+                    solicitudes con validación de saldo de días y aprobación de jefatura.</p>
             </div>
-            <button onclick="openNewLeaveModal()" class="px-4 py-2.5 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold text-xs shadow-sm self-start">
+            <button onclick="openNewLeaveModal()"
+                class="px-4 py-2.5 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold text-xs shadow-sm self-start">
                 + Nueva Solicitud
             </button>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                        <tr
+                            class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
                             <th class="py-3.5 px-4">Colaborador</th>
                             <th class="py-3.5 px-4">Tipo</th>
                             <th class="py-3.5 px-4">Fechas y Días</th>
@@ -220,18 +289,23 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Nómina Quincenal & Recibos de Pago</h1>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Cálculo automático de salario base, bonos por productividad, deducciones de ley y neto a pagar.</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Cálculo automático de salario base,
+                    bonos por productividad, deducciones de ley y neto a pagar.</p>
             </div>
-            <button onclick="showToast('Nómina Procesada', 'Se recalcularon asignaciones y deducciones del período actual.')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm self-start">
+            <button
+                onclick="showToast('Nómina Procesada', 'Se recalcularon asignaciones y deducciones del período actual.')"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm self-start">
                 ⚡ Recalcular Período Actual
             </button>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                        <tr
+                            class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
                             <th class="py-3.5 px-4">Empleado</th>
                             <th class="py-3.5 px-4">Cargo / Dpto.</th>
                             <th class="py-3.5 px-4">Sueldo Base (Quinc.)</th>
@@ -254,9 +328,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Directorio Corporativo</h1>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Organigrama por departamento, extensión interna y saldo de vacaciones.</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Organigrama por departamento, extensión
+                    interna y saldo de vacaciones.</p>
             </div>
-            <select id="directory-dept-filter" onchange="renderDirectoryGrid()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold outline-none self-start">
+            <select id="directory-dept-filter" onchange="renderDirectoryGrid()"
+                class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold outline-none self-start">
                 <option value="all">Todos los Departamentos</option>
                 <option value="Tecnología & Sistemas">Tecnología & Sistemas</option>
                 <option value="Operaciones & Logística">Operaciones & Logística</option>
@@ -271,21 +347,26 @@
     <!-- ===================================================================== -->
     <!-- MODAL 1: SOLICITAR VACACIONES / PERMISO                               -->
     <!-- ===================================================================== -->
-    <div id="new-leave-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <div id="new-leave-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <h3 class="font-extrabold text-base">Solicitar Vacaciones o Permiso</h3>
-                <button onclick="closeModal('new-leave-modal')" class="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+                <button onclick="closeModal('new-leave-modal')"
+                    class="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
             </div>
             <form onsubmit="submitNewLeave(event)" class="p-5 space-y-3.5 text-xs">
                 <div>
                     <label class="block font-bold text-slate-500 mb-1">Colaborador *</label>
-                    <select id="leave-emp-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></select>
+                    <select id="leave-emp-select"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-bold text-slate-500 mb-1">Tipo de Solicitud *</label>
-                        <select id="leave-type-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
+                        <select id="leave-type-select"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
                             <option value="Vacaciones Anuales">🌴 Vacaciones Anuales</option>
                             <option value="Permiso Médico">🏥 Permiso Médico</option>
                             <option value="Permiso Personal">📋 Permiso Personal</option>
@@ -293,16 +374,22 @@
                     </div>
                     <div>
                         <label class="block font-bold text-slate-500 mb-1">Días Solicitados *</label>
-                        <input type="number" id="leave-days-input" min="1" max="15" value="3" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
+                        <input type="number" id="leave-days-input" min="1" max="15" value="3" required
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
                     </div>
                 </div>
                 <div>
                     <label class="block font-bold text-slate-500 mb-1">Motivo / Observaciones *</label>
-                    <textarea id="leave-reason-input" rows="2" required placeholder="Ej: Descanso anual programado con entrega de pendientes..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></textarea>
+                    <textarea id="leave-reason-input" rows="2" required
+                        placeholder="Ej: Descanso anual programado con entrega de pendientes..."
+                        class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></textarea>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('new-leave-modal')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold">Enviar a Jefatura</button>
+                    <button type="button" onclick="closeModal('new-leave-modal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Cancelar</button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold">Enviar a
+                        Jefatura</button>
                 </div>
             </form>
         </div>
@@ -311,25 +398,30 @@
     <!-- ===================================================================== -->
     <!-- MODAL 2: RECIBO DE PAGO PDF (DOMPDF PREVIEW)                          -->
     <!-- ===================================================================== -->
-    <div id="payslip-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="payslip-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div>
                     <p class="font-black text-base text-slate-900">RECIBO DE PAGO DE NÓMINA</p>
                     <p class="text-[11px] text-slate-500">Período: 1ra Quincena Diciembre 2026</p>
                 </div>
-                <button onclick="closeModal('payslip-modal')" class="text-slate-400 hover:text-slate-900 font-bold">✕</button>
+                <button onclick="closeModal('payslip-modal')"
+                    class="text-slate-400 hover:text-slate-900 font-bold">✕</button>
             </div>
             <div id="payslip-body" class="space-y-3"></div>
             <div class="pt-2 flex gap-2">
-                <button onclick="closeModal('payslip-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold">Cerrar</button>
-                <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Imprimir / PDF</button>
+                <button onclick="closeModal('payslip-modal')"
+                    class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold">Cerrar</button>
+                <button onclick="window.print()"
+                    class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Imprimir / PDF</button>
             </div>
         </div>
     </div>
 
     <!-- Toast -->
-    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none">
+    </div>
 
     <script>
         // =====================================================================
@@ -605,7 +697,7 @@
             setTimeout(() => el.remove(), 3500);
         }
 
-        window.onload = function() {
+        window.onload = function () {
             populateEmployeeSelects();
             renderAttendanceTable();
             renderLeavesTable();
@@ -614,4 +706,5 @@
         };
     </script>
 </body>
+
 </html>

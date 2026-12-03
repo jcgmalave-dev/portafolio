@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="es" class="dark scroll-smooth">
+
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PL602DMFLZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-PL602DMFLZ');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portafolio Profesional | Desarrollador Backend & Full-Stack PHP / Laravel</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -38,31 +50,51 @@
         }
     </script>
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+
         .bg-grid-pattern {
             background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
             background-size: 24px 24px;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 transition-colors duration-200">
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 transition-colors duration-200">
 
     <!-- ===================================================================== -->
     <!-- HEADER / NAVEGACIÓN RESPONSIVE                                        -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
+    <header
+        class="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <!-- Identidad / Logo -->
             <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-mono font-black text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-mono font-black text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                     &lt;/&gt;
                 </div>
                 <div class="leading-tight">
-                    <span class="block font-extrabold text-sm sm:text-base tracking-tight">jcgmalave<span class="text-amber-500">.dev</span></span>
-                    <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">PHP • Laravel • Filament</span>
+                    <span class="block font-extrabold text-sm sm:text-base tracking-tight">jcgmalave<span
+                            class="text-amber-500">.dev</span></span>
+                    <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">PHP • Laravel •
+                        Filament</span>
                 </div>
             </a>
 
@@ -76,14 +108,27 @@
 
             <!-- Acciones Derecha -->
             <div class="flex items-center gap-2">
-                <a href="https://www.linkedin.com/in/jcgmalave/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors">
+                <a href="https://www.linkedin.com/in/jcgmalave/" target="_blank" rel="noopener"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors">
                     <span>LinkedIn</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
                 </a>
 
-                <button onclick="toggleDarkMode()" title="Alternar modo oscuro / claro" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500/50 transition-colors">
-                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <button onclick="toggleDarkMode()" title="Alternar modo oscuro / claro"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500/50 transition-colors">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -97,28 +142,41 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <!-- Columna Principal -->
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                         <span>Disponible para oportunidades Backend / Full-Stack & Proyectos</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.12]">
-                        Desarrollador Backend & Full-Stack especializado en <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">PHP, Laravel y Filament</span>
+                        Desarrollador Backend & Full-Stack especializado en <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">PHP,
+                            Laravel y Filament</span>
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                        Diseño y construyo plataformas web de alto tráfico, paneles administrativos empresariales, APIs escalables y bases de datos optimizadas en <strong>MySQL</strong> y <strong>PostgreSQL</strong>, desplegadas sobre servidores <strong>Apache</strong> con flujos profesionales en <strong>Git</strong>.
+                        Diseño y construyo plataformas web de alto tráfico, paneles administrativos empresariales, APIs
+                        escalables y bases de datos optimizadas en <strong>MySQL</strong> y <strong>PostgreSQL</strong>,
+                        desplegadas sobre servidores <strong>Apache</strong> con flujos profesionales en
+                        <strong>Git</strong>.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="#proyectos" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all">
+                        <a href="#proyectos"
+                            class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all">
                             Explorar Demos Interactivos ↓
                         </a>
-                        <a href="#contacto" class="px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition-colors">
+                        <a href="#contacto"
+                            class="px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition-colors">
                             Contactar Ahora
                         </a>
-                        <a href="https://github.com/jcgmalave-dev" target="_blank" rel="noopener" class="px-4 py-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                        <a href="https://github.com/jcgmalave-dev" target="_blank" rel="noopener"
+                            class="px-4 py-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                                    clip-rule="evenodd" />
+                            </svg>
                             <span>GitHub</span>
                         </a>
                     </div>
@@ -126,7 +184,8 @@
 
                 <!-- Tarjeta Terminal de Código / Perfil Técnico -->
                 <div class="lg:col-span-5">
-                    <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-xs font-mono">
+                    <div
+                        class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-xs font-mono">
                         <div class="px-4 py-3 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
                                 <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -137,14 +196,24 @@
                         </div>
                         <div class="p-5 text-slate-300 space-y-2 leading-relaxed overflow-x-auto">
                             <p><span class="text-purple-400">namespace</span> App\Portfolio;</p>
-                            <p><span class="text-purple-400">final class</span> <span class="text-amber-400 font-bold">SoftwareEngineer</span></p>
+                            <p><span class="text-purple-400">final class</span> <span
+                                    class="text-amber-400 font-bold">SoftwareEngineer</span></p>
                             <p>{</p>
-                            <p class="pl-4"><span class="text-purple-400">public array</span> $backend = [<span class="text-emerald-400">'PHP 8.3'</span>, <span class="text-emerald-400">'Laravel 11'</span>, <span class="text-emerald-400">'Filament v3'</span>];</p>
-                            <p class="pl-4"><span class="text-purple-400">public array</span> $databases = [<span class="text-emerald-400">'MySQL'</span>, <span class="text-emerald-400">'PostgreSQL'</span>];</p>
-                            <p class="pl-4"><span class="text-purple-400">public array</span> $devops = [<span class="text-emerald-400">'Apache2'</span>, <span class="text-emerald-400">'Git / GitFlow'</span>, <span class="text-emerald-400">'Linux'</span>];</p>
-                            <p class="pl-4"><span class="text-purple-400">public function</span> <span class="text-blue-400">focus</span>(): <span class="text-amber-400">string</span></p>
+                            <p class="pl-4"><span class="text-purple-400">public array</span> $backend = [<span
+                                    class="text-emerald-400">'PHP 8.3'</span>, <span class="text-emerald-400">'Laravel
+                                    11'</span>, <span class="text-emerald-400">'Filament v3'</span>];</p>
+                            <p class="pl-4"><span class="text-purple-400">public array</span> $databases = [<span
+                                    class="text-emerald-400">'MySQL'</span>, <span
+                                    class="text-emerald-400">'PostgreSQL'</span>];</p>
+                            <p class="pl-4"><span class="text-purple-400">public array</span> $devops = [<span
+                                    class="text-emerald-400">'Apache2'</span>, <span class="text-emerald-400">'Git /
+                                    GitFlow'</span>, <span class="text-emerald-400">'Linux'</span>];</p>
+                            <p class="pl-4"><span class="text-purple-400">public function</span> <span
+                                    class="text-blue-400">focus</span>(): <span class="text-amber-400">string</span></p>
                             <p class="pl-4">{</p>
-                            <p class="pl-8"><span class="text-purple-400">return</span> <span class="text-emerald-400">'Arquitecturas limpias, RBAC y alto rendimiento'</span>;</p>
+                            <p class="pl-8"><span class="text-purple-400">return</span> <span
+                                    class="text-emerald-400">'Arquitecturas limpias, RBAC y alto rendimiento'</span>;
+                            </p>
                             <p class="pl-4">}</p>
                             <p>}</p>
                         </div>
@@ -160,112 +229,153 @@
     <section id="proyectos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Portafolio Práctico</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Portafolio
+                    Práctico</span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Sistemas y Demos Interactivos</h2>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Soluciones empresariales diseñadas bajo estándares de producción con PHP, Laravel, Filament y bases de datos relacionales.
+                    Soluciones empresariales diseñadas bajo estándares de producción con PHP, Laravel, Filament y bases
+                    de datos relacionales.
                 </p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- PROYECTO 1: PORTAL DE RECURSOS HUMANOS -->
-            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
+            <article
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
                 <div>
-                    <div class="h-40 bg-gradient-to-br from-sky-950 via-cyan-900 to-slate-900 p-5 flex flex-col justify-between text-white">
+                    <div
+                        class="h-40 bg-gradient-to-br from-sky-950 via-cyan-900 to-slate-900 p-5 flex flex-col justify-between text-white">
                         <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30 text-[10px] font-bold uppercase tracking-wider">RRHH & Nómina</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30 text-[10px] font-bold uppercase tracking-wider">RRHH
+                                & Nómina</span>
                             <span class="text-xs font-mono text-sky-200">HRIS • Filament</span>
                         </div>
                         <div>
                             <h3 class="font-black text-lg leading-snug">PeopleCore HR: Asistencia & Nómina</h3>
-                            <p class="text-[11px] text-sky-200 mt-0.5">Marcaje de jornada, vacaciones y recibos de pago PDF</p>
+                            <p class="text-[11px] text-sky-200 mt-0.5">Marcaje de jornada, vacaciones y recibos de pago
+                                PDF</p>
                         </div>
                     </div>
                     <div class="p-5 space-y-3 text-xs">
                         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Portal corporativo con registro de entrada/salida, flujo de aprobación de vacaciones por jefatura, cálculo automático de nómina quincenal y directorio por departamento.
+                            Portal corporativo con registro de entrada/salida, flujo de aprobación de vacaciones por
+                            jefatura, cálculo automático de nómina quincenal y directorio por departamento.
                         </p>
                         <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
-                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">RBAC / Jefatura</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">RBAC /
+                                Jefatura</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
                         </div>
                     </div>
                 </div>
                 <div class="p-5 pt-0 flex items-center gap-2">
-                    <button onclick="openProjectSpecs('hr')" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
+                    <button onclick="openProjectSpecs('hr')"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
                         Ver Arquitectura & Demo
                     </button>
-                    <a href="peoplecore_hr_portal_de_recursos_humanos.html" target="_blank" title="Abrir demo interactivo" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
+                    <a href="peoplecore_hr_portal_de_recursos_humanos.html" target="_blank"
+                        title="Abrir demo interactivo"
+                        class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
                         Abrir ↗
                     </a>
                 </div>
             </article>
 
             <!-- PROYECTO 2: SISTEMA POS E INVENTARIO MULTI-SUCURSAL -->
-            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
+            <article
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
                 <div>
-                    <div class="h-40 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 p-5 flex flex-col justify-between text-white">
+                    <div
+                        class="h-40 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 p-5 flex flex-col justify-between text-white">
                         <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">Comercio & Retail</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">Comercio
+                                & Retail</span>
                             <span class="text-xs font-mono text-emerald-200">ACID & Z-Report</span>
                         </div>
                         <div>
                             <h3 class="font-black text-lg leading-snug">NexusPOS: Punto de Venta & Inventario</h3>
-                            <p class="text-[11px] text-emerald-200 mt-0.5">Facturación dual USD/Bs, stock multi-sucursal y cierre Z</p>
+                            <p class="text-[11px] text-emerald-200 mt-0.5">Facturación dual USD/Bs, stock multi-sucursal
+                                y cierre Z</p>
                         </div>
                     </div>
                     <div class="p-5 space-y-3 text-xs">
                         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Caja registradora rápida con conversión automática USD/Bolívares (tasa del día), descuento transaccional de stock por sucursal, alertas de inventario mínimo y reporte Z diario.
+                            Caja registradora rápida con conversión automática USD/Bolívares (tasa del día), descuento
+                            transaccional de stock por sucursal, alertas de inventario mínimo y reporte Z diario.
                         </p>
                         <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
-                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">MySQL / ACID</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">POS Dual</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">MySQL /
+                                ACID</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">POS
+                                Dual</span>
                         </div>
                     </div>
                 </div>
                 <div class="p-5 pt-0 flex items-center gap-2">
-                    <button onclick="openProjectSpecs('pos')" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
+                    <button onclick="openProjectSpecs('pos')"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
                         Ver Arquitectura & Demo
                     </button>
-                    <a href="nexuspos_punto_de_venta_e_inventario_multi_sucursal.html" target="_blank" title="Abrir demo interactivo" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
+                    <a href="nexuspos_punto_de_venta_e_inventario_multi_sucursal.html" target="_blank"
+                        title="Abrir demo interactivo"
+                        class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
                         Abrir ↗
                     </a>
                 </div>
             </article>
 
             <!-- PROYECTO 3: GESTOR DE SUSCRIPCIONES Y MEMBRESÍAS -->
-            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
+            <article
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/40 transition-all flex flex-col justify-between overflow-hidden">
                 <div>
-                    <div class="h-40 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900 p-5 flex flex-col justify-between text-white">
+                    <div
+                        class="h-40 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900 p-5 flex flex-col justify-between text-white">
                         <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">SaaS / ERP Ligero</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">SaaS
+                                / ERP Ligero</span>
                             <span class="text-xs font-mono text-emerald-200">MRR & POS</span>
                         </div>
                         <div>
                             <h3 class="font-black text-lg leading-snug">FitPulse Pro: Gestor de Membresías</h3>
-                            <p class="text-[11px] text-emerald-200 mt-0.5">Control de acceso en recepción, métricas MRR y DomPDF</p>
+                            <p class="text-[11px] text-emerald-200 mt-0.5">Control de acceso en recepción, métricas MRR
+                                y DomPDF</p>
                         </div>
                     </div>
                     <div class="p-5 space-y-3 text-xs">
                         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Sistema dual (<code class="font-mono">/admin</code> y <code class="font-mono">/portal</code>) con cálculo de ingresos recurrentes (MRR), pantalla de Check-in rápido con alertas de mora, renovaciones en modal, Jobs programados y recibos PDF.
+                            Sistema dual (<code class="font-mono">/admin</code> y <code
+                                class="font-mono">/portal</code>) con cálculo de ingresos recurrentes (MRR), pantalla de
+                            Check-in rápido con alertas de mora, renovaciones en modal, Jobs programados y recibos PDF.
                         </p>
                         <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
-                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">Filament Shield</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Laravel</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">Filament
+                                Shield</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
                         </div>
                     </div>
                 </div>
                 <div class="p-5 pt-0 flex items-center gap-2">
-                    <button onclick="openProjectSpecs('memberships')" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
+                    <button onclick="openProjectSpecs('memberships')"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors">
                         Ver Arquitectura & Demo
                     </button>
-                    <a href="demo_gestor_de_suscripciones_y_membres_as_estilo_filament.html" target="_blank" title="Abrir demo interactivo" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
+                    <a href="demo_gestor_de_suscripciones_y_membres_as_estilo_filament.html" target="_blank"
+                        title="Abrir demo interactivo"
+                        class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
                         Abrir ↗
                     </a>
                 </div>
@@ -279,51 +389,84 @@
     <section id="stack" class="bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800/80 py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div class="space-y-2">
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Habilidades Técnicas</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Habilidades
+                    Técnicas</span>
                 <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Stack Tecnológico & Herramientas</h2>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Dominio integral desde el modelado de datos hasta la puesta en producción.</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Dominio integral desde el modelado de
+                    datos hasta la puesta en producción.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Capa 1: Backend & Frameworks -->
-                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                <div
+                    class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
                     </div>
                     <h3 class="font-extrabold text-base">Backend & Ecosistema Laravel</h3>
                     <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-                        <li class="flex items-center justify-between"><span><strong>PHP 8.x</strong> (POO, Tipado estricto, Composer)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Laravel</strong> (Eloquent, Queues, Jobs, Events)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Filament PHP</strong> (Panels, Forms, Tables, RBAC)</span><span class="text-amber-500 font-bold">Especialidad</span></li>
-                        <li class="flex items-center justify-between"><span><strong>APIs RESTful</strong> (Sanctum, Webhooks, JSON)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>PHP 8.x</strong> (POO, Tipado
+                                estricto, Composer)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Laravel</strong> (Eloquent, Queues,
+                                Jobs, Events)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Filament PHP</strong> (Panels,
+                                Forms, Tables, RBAC)</span><span class="text-amber-500 font-bold">Especialidad</span>
+                        </li>
+                        <li class="flex items-center justify-between"><span><strong>APIs RESTful</strong> (Sanctum,
+                                Webhooks, JSON)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
                     </ul>
                 </div>
 
                 <!-- Capa 2: Bases de Datos -->
-                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+                <div
+                    class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                        </svg>
                     </div>
                     <h3 class="font-extrabold text-base">Bases de Datos Relacionales</h3>
                     <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-                        <li class="flex items-center justify-between"><span><strong>PostgreSQL</strong> (Consultas complejas, JSONB, Índices)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
-                        <li class="flex items-center justify-between"><span><strong>MySQL / MariaDB</strong> (Modelado, Transacciones ACID)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Optimización SQL</strong> (Prevención N+1, Migraciones)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Seeders & Factories</strong> (Entornos de prueba)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
+                        <li class="flex items-center justify-between"><span><strong>PostgreSQL</strong> (Consultas
+                                complejas, JSONB, Índices)</span><span
+                                class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>MySQL / MariaDB</strong> (Modelado,
+                                Transacciones ACID)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Optimización SQL</strong>
+                                (Prevención N+1, Migraciones)</span><span
+                                class="text-emerald-500 font-bold">Sólido</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Seeders & Factories</strong>
+                                (Entornos de prueba)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
                     </ul>
                 </div>
 
                 <!-- Capa 3: Servidores & Control de Versiones -->
-                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+                <div
+                    class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                        </svg>
                     </div>
                     <h3 class="font-extrabold text-base">Servidores, Git & Despliegue</h3>
                     <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-                        <li class="flex items-center justify-between"><span><strong>Apache HTTP Server</strong> (VirtualHosts, SSL, Rewrite)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Git & GitHub</strong> (Ramas, Pull Requests, GitFlow)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Linux / SSH</strong> (Cronjobs, Permisos, Supervisor)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
-                        <li class="flex items-center justify-between"><span><strong>Frontend Moderno</strong> (Tailwind CSS, Alpine.js, JS)</span><span class="text-emerald-500 font-bold">Funcional</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Apache HTTP Server</strong>
+                                (VirtualHosts, SSL, Rewrite)</span><span
+                                class="text-emerald-500 font-bold">Sólido</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Git & GitHub</strong> (Ramas, Pull
+                                Requests, GitFlow)</span><span class="text-emerald-500 font-bold">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Linux / SSH</strong> (Cronjobs,
+                                Permisos, Supervisor)</span><span class="text-emerald-500 font-bold">Sólido</span></li>
+                        <li class="flex items-center justify-between"><span><strong>Frontend Moderno</strong> (Tailwind
+                                CSS, Alpine.js, JS)</span><span class="text-emerald-500 font-bold">Funcional</span></li>
                     </ul>
                 </div>
             </div>
@@ -335,30 +478,40 @@
     <!-- ===================================================================== -->
     <section id="arquitectura" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
         <div class="space-y-2">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Estándares de Ingeniería</span>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">Estándares de
+                Ingeniería</span>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Cómo Construyo Software Mantenible</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div
+                class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <span class="text-lg">🛡️</span>
                 <h3 class="font-extrabold text-sm">Seguridad y RBAC</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Control granular de roles y permisos (Policies / Spatie), validación en servidor y protección contra vulnerabilidades web.</p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Control granular de roles y permisos
+                    (Policies / Spatie), validación en servidor y protección contra vulnerabilidades web.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div
+                class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <span class="text-lg">⚡</span>
                 <h3 class="font-extrabold text-sm">Rendimiento SQL & Caché</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Indexación estratégica en MySQL/PostgreSQL, carga ansiosa (<code class="font-mono">eager loading</code>) y tareas asíncronas en segundo plano.</p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Indexación estratégica en
+                    MySQL/PostgreSQL, carga ansiosa (<code class="font-mono">eager loading</code>) y tareas asíncronas
+                    en segundo plano.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div
+                class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <span class="text-lg">🔄</span>
                 <h3 class="font-extrabold text-sm">Flujos Automatizados</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Diseño de máquinas de estado editoriales, webhooks de pago, notificaciones transaccionales y reportes PDF.</p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Diseño de máquinas de estado editoriales,
+                    webhooks de pago, notificaciones transaccionales y reportes PDF.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div
+                class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <span class="text-lg">🚀</span>
                 <h3 class="font-extrabold text-sm">Despliegue en Apache</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Configuración segura de VirtualHosts, certificados HTTPS, manejo de variables de entorno y control de versiones con Git.</p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Configuración segura de VirtualHosts,
+                    certificados HTTPS, manejo de variables de entorno y control de versiones con Git.</p>
             </div>
         </div>
     </section>
@@ -367,41 +520,53 @@
     <!-- SECCIÓN 5: CONTACTO DIRECTO SIN FRICCIÓN                              -->
     <!-- ===================================================================== -->
     <section id="contacto" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
-        <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-850 border border-slate-800 p-6 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
+        <div
+            class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-850 border border-slate-800 p-6 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
             <div class="lg:col-span-6 space-y-4">
-                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">¿Hablamos de tu próximo proyecto o vacante?</span>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Listo para aportar valor desde el primer día</h2>
+                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">¿Hablamos de tu
+                    próximo proyecto o vacante?</span>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Listo para aportar valor desde el primer día
+                </h2>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Si buscas un desarrollador con experiencia práctica en <strong>PHP, Laravel, Filament, MySQL, PostgreSQL, Git y Apache</strong>, escríbeme directamente o copia mi correo en un clic.
+                    Si buscas un desarrollador con experiencia práctica en <strong>PHP, Laravel, Filament, MySQL,
+                        PostgreSQL, Git y Apache</strong>, escríbeme directamente o copia mi correo en un clic.
                 </p>
 
                 <!-- Copia rápida de correo -->
                 <div class="pt-2 flex flex-wrap items-center gap-2">
-                    <div class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-amber-400" id="my-email-text">
+                    <div class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-amber-400"
+                        id="my-email-text">
                         jcgmalave.dev@gmail.com
                     </div>
-                    <button onclick="copyMyEmail()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors">
+                    <button onclick="copyMyEmail()"
+                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors">
                         📋 Copiar Correo
                     </button>
                 </div>
             </div>
 
-            <form onsubmit="handleContactSubmit(event)" class="lg:col-span-6 bg-slate-950/70 p-6 rounded-2xl border border-slate-800 space-y-3 text-xs">
+            <form onsubmit="handleContactSubmit(event)"
+                class="lg:col-span-6 bg-slate-950/70 p-6 rounded-2xl border border-slate-800 space-y-3 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-bold text-slate-400 mb-1">Tu Nombre *</label>
-                        <input type="text" id="contact-name" name="name" required placeholder="Ej: Laura Méndez" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500">
+                        <input type="text" id="contact-name" name="name" required placeholder="Ej: Laura Méndez"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-400 mb-1">Tu Correo *</label>
-                        <input type="email" id="contact-email" name="email" required placeholder="laura@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500">
+                        <input type="email" id="contact-email" name="email" required placeholder="laura@empresa.com"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500">
                     </div>
                 </div>
                 <div>
                     <label class="block font-bold text-slate-400 mb-1">Mensaje *</label>
-                    <textarea id="contact-message" name="message" rows="3" required placeholder="Cuéntame sobre la oportunidad laboral o el sistema que necesitas desarrollar..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500"></textarea>
+                    <textarea id="contact-message" name="message" rows="3" required
+                        placeholder="Cuéntame sobre la oportunidad laboral o el sistema que necesitas desarrollar..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white outline-none focus:border-amber-500"></textarea>
                 </div>
-                <button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-md transition-colors">
+                <button type="submit" id="contact-submit-btn"
+                    class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-md transition-colors">
                     Enviar Mensaje a jcgmalave.dev@gmail.com →
                 </button>
             </form>
@@ -415,8 +580,10 @@
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p>© 2026 jcgmalave.dev • Desarrollador Backend & Full-Stack (PHP / Laravel / Filament)</p>
             <div class="flex items-center gap-4 font-semibold">
-                <a href="https://www.linkedin.com/in/jcgmalave/" target="_blank" rel="noopener" class="hover:text-amber-500">LinkedIn</a>
-                <a href="https://github.com/jcgmalave-dev" target="_blank" rel="noopener" class="hover:text-amber-500">GitHub</a>
+                <a href="https://www.linkedin.com/in/jcgmalave/" target="_blank" rel="noopener"
+                    class="hover:text-amber-500">LinkedIn</a>
+                <a href="https://github.com/jcgmalave-dev" target="_blank" rel="noopener"
+                    class="hover:text-amber-500">GitHub</a>
             </div>
         </div>
     </footer>
@@ -424,18 +591,23 @@
     <!-- ===================================================================== -->
     <!-- MODAL DETALLE DE ARQUITECTURA TÉCNICA                                 -->
     <!-- ===================================================================== -->
-    <div id="specs-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <div id="specs-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <h3 id="specs-modal-title" class="font-extrabold text-base">Arquitectura del Sistema</h3>
-                <button onclick="document.getElementById('specs-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+                <button onclick="document.getElementById('specs-modal').classList.add('hidden')"
+                    class="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
             </div>
-            <div id="specs-modal-body" class="p-5 text-xs text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed"></div>
+            <div id="specs-modal-body" class="p-5 text-xs text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed">
+            </div>
         </div>
     </div>
 
     <!-- Contenedor Toast -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-container"
+        class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <!-- ===================================================================== -->
     <!-- JAVASCRIPT INTERACTIVO                                                -->
@@ -562,4 +734,5 @@
         }
     </script>
 </body>
+
 </html>

@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
+
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PL602DMFLZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-PL602DMFLZ');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexusPOS | Punto de Venta e Inventario Multi-Sucursal (Laravel + Filament v3)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <!-- Tone.js para sonido de escáner/caja -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script>
@@ -36,49 +48,82 @@
         }
     </script>
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
 
     <!-- ===================================================================== -->
     <!-- BARRA SUPERIOR: SUCURSAL + TASA BCV EN VIVO + MÓDULOS                 -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <header
+        class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Marca -->
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pos-400 to-pos-600 text-slate-950 font-mono font-black text-xs flex items-center justify-center shadow-sm">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-pos-400 to-pos-600 text-slate-950 font-mono font-black text-xs flex items-center justify-center shadow-sm">
                     POS
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight">Nexus<span class="text-pos-500">POS</span></span>
-                        <span class="hidden lg:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-pos-500/10 text-pos-500 border border-pos-500/20">ACID Transactions • MySQL / PostgreSQL</span>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight">Nexus<span
+                                class="text-pos-500">POS</span></span>
+                        <span
+                            class="hidden lg:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-pos-500/10 text-pos-500 border border-pos-500/20">ACID
+                            Transactions • MySQL / PostgreSQL</span>
                     </div>
                 </div>
             </div>
 
             <!-- Selector de Sucursal + Tasa del Día (USD -> Bs) -->
             <div class="flex items-center gap-2">
-                <select id="branch-select" onchange="switchBranch()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none cursor-pointer">
+                <select id="branch-select" onchange="switchBranch()"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none cursor-pointer">
                     <option value="ccs">🏢 Sucursal Caracas</option>
                     <option value="vlz">🏭 Sucursal Valencia</option>
                     <option value="mcbo">🌴 Sucursal Maracaibo</option>
                 </select>
 
-                <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+                <div
+                    class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
                     <span class="font-bold text-amber-500">Tasa BCV:</span>
-                    <input type="number" id="exchange-rate-input" step="0.01" value="54.80" oninput="updateExchangeRate()" class="w-16 bg-transparent font-mono font-extrabold text-slate-900 dark:text-white outline-none border-b border-amber-500/50 text-right">
+                    <input type="number" id="exchange-rate-input" step="0.01" value="54.80"
+                        oninput="updateExchangeRate()"
+                        class="w-16 bg-transparent font-mono font-extrabold text-slate-900 dark:text-white outline-none border-b border-amber-500/50 text-right">
                     <span class="font-mono text-[11px] text-slate-500">Bs/$</span>
                 </div>
 
-                <button onclick="document.documentElement.classList.toggle('dark')" title="Alternar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <button onclick="document.documentElement.classList.toggle('dark')" title="Alternar tema"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -87,14 +132,18 @@
         <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto">
                 <div class="flex items-center gap-1.5 text-xs font-bold">
-                    <button onclick="switchPosTab('register')" id="ptab-register" class="px-3.5 py-1.5 rounded-xl bg-pos-500 text-slate-950 font-extrabold transition-colors">
+                    <button onclick="switchPosTab('register')" id="ptab-register"
+                        class="px-3.5 py-1.5 rounded-xl bg-pos-500 text-slate-950 font-extrabold transition-colors">
                         🛒 Caja Registradora (POS)
                     </button>
-                    <button onclick="switchPosTab('inventory')" id="ptab-inventory" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+                    <button onclick="switchPosTab('inventory')" id="ptab-inventory"
+                        class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
                         <span>📦 Inventario & Stock</span>
-                        <span id="low-stock-badge" class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+                        <span id="low-stock-badge"
+                            class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
                     </button>
-                    <button onclick="switchPosTab('zreport')" id="ptab-zreport" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <button onclick="switchPosTab('zreport')" id="ptab-zreport"
+                        class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
                         🧾 Cierre de Caja (Z-Report)
                     </button>
                 </div>
@@ -102,7 +151,9 @@
                 <!-- Tasa móvil -->
                 <div class="sm:hidden flex items-center gap-1 text-[11px] font-mono">
                     <span class="text-amber-500 font-bold">Tasa:</span>
-                    <input type="number" id="exchange-rate-mobile" step="0.01" value="54.80" oninput="document.getElementById('exchange-rate-input').value=this.value; updateExchangeRate();" class="w-14 bg-transparent border-b border-amber-500 text-right font-bold">
+                    <input type="number" id="exchange-rate-mobile" step="0.01" value="54.80"
+                        oninput="document.getElementById('exchange-rate-input').value=this.value; updateExchangeRate();"
+                        class="w-14 bg-transparent border-b border-amber-500 text-right font-bold">
                     <span>Bs</span>
                 </div>
             </div>
@@ -114,14 +165,22 @@
     <!-- ===================================================================== -->
     <main id="view-register" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
+
             <!-- Catálogo de Productos y Buscador (7 cols) -->
             <div class="lg:col-span-7 space-y-4">
                 <!-- Buscador por SKU / Código de Barras / Nombre -->
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                     <div class="relative">
-                        <input type="text" id="pos-search-input" onkeyup="if(event.key==='Enter') scanBarcodeEnter(); else renderProductCatalog();" placeholder="Buscar producto o escanear código SKU (Ej: SKU-101, Café, Harina)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-pos-500">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" id="pos-search-input"
+                            onkeyup="if(event.key==='Enter') scanBarcodeEnter(); else renderProductCatalog();"
+                            placeholder="Buscar producto o escanear código SKU (Ej: SKU-101, Café, Harina)..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-pos-500">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
                     </div>
 
                     <!-- Filtros de Categoría -->
@@ -135,28 +194,36 @@
             </div>
 
             <!-- Ticket / Carrito de Cobro (5 cols) -->
-            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden flex flex-col sticky top-32">
+            <div
+                class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden flex flex-col sticky top-32">
                 <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-pos-400">Transacción DB::transaction()</span>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-pos-400">Transacción
+                            DB::transaction()</span>
                         <h2 class="font-extrabold text-sm">Orden de Venta Actual</h2>
                     </div>
-                    <button onclick="clearCart()" class="text-xs text-slate-400 hover:text-rose-400 font-semibold">Vaciar ✕</button>
+                    <button onclick="clearCart()"
+                        class="text-xs text-slate-400 hover:text-rose-400 font-semibold">Vaciar ✕</button>
                 </div>
 
                 <!-- Datos Cliente Rápido -->
-                <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
-                    <input type="text" id="customer-doc" value="V-18.452.910" placeholder="Cédula / RIF" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono">
-                    <input type="text" id="customer-name" value="Consumidor Final" placeholder="Nombre Cliente" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div
+                    class="px-4 py-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
+                    <input type="text" id="customer-doc" value="V-18.452.910" placeholder="Cédula / RIF"
+                        class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono">
+                    <input type="text" id="customer-name" value="Consumidor Final" placeholder="Nombre Cliente"
+                        class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                 </div>
 
                 <!-- Líneas del Carrito -->
-                <div id="cart-items-container" class="p-4 space-y-2.5 max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                <div id="cart-items-container"
+                    class="p-4 space-y-2.5 max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
                     <!-- Dinámico -->
                 </div>
 
                 <!-- Totales Duales (USD y Bolívares) + Método de Pago -->
-                <div class="p-4 bg-slate-50 dark:bg-slate-850 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+                <div
+                    class="p-4 bg-slate-50 dark:bg-slate-850 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs">
                     <div class="space-y-1">
                         <div class="flex justify-between text-slate-500">
                             <span>Subtotal Base:</span>
@@ -166,7 +233,8 @@
                             <span>IVA (16%):</span>
                             <span id="cart-tax-usd" class="font-mono">$0.00</span>
                         </div>
-                        <div class="flex justify-between items-baseline pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <div
+                            class="flex justify-between items-baseline pt-2 border-t border-slate-200 dark:border-slate-700">
                             <span class="font-extrabold text-sm">TOTAL USD:</span>
                             <span id="cart-total-usd" class="text-xl font-black text-pos-500 font-mono">$0.00</span>
                         </div>
@@ -178,7 +246,8 @@
 
                     <div>
                         <label class="block font-bold text-slate-500 mb-1">Método de Pago</label>
-                        <select id="payment-method-select" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold outline-none">
+                        <select id="payment-method-select"
+                            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold outline-none">
                             <option value="Efectivo USD">💵 Efectivo Divisas (USD)</option>
                             <option value="Pago Móvil Bs">📱 Pago Móvil Interbancario (Bs)</option>
                             <option value="Punto de Venta Bs">💳 Punto de Venta / Débito (Bs)</option>
@@ -186,7 +255,8 @@
                         </select>
                     </div>
 
-                    <button onclick="processPosCheckout()" class="w-full py-3.5 rounded-xl bg-pos-500 hover:bg-pos-600 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-pos-500/20 transition-all">
+                    <button onclick="processPosCheckout()"
+                        class="w-full py-3.5 rounded-xl bg-pos-500 hover:bg-pos-600 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-pos-500/20 transition-all">
                         ✓ Facturar y Descontar Stock
                     </button>
                 </div>
@@ -201,18 +271,22 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Inventario por Sucursal</h1>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Control de existencias con bloqueo optimista y alertas automáticas bajo stock mínimo.</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Control de existencias con bloqueo
+                    optimista y alertas automáticas bajo stock mínimo.</p>
             </div>
-            <span id="inventory-branch-pill" class="px-3 py-1.5 rounded-xl bg-pos-500/10 text-pos-500 font-bold text-xs self-start">
+            <span id="inventory-branch-pill"
+                class="px-3 py-1.5 rounded-xl bg-pos-500/10 text-pos-500 font-bold text-xs self-start">
                 Almacén: Sucursal Caracas
             </span>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                        <tr
+                            class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
                             <th class="py-3.5 px-4">SKU</th>
                             <th class="py-3.5 px-4">Producto</th>
                             <th class="py-3.5 px-4">Precio USD</th>
@@ -238,24 +312,29 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Cierre de Caja Diario (Z-Report)</h1>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Consolidación financiera por turno, métodos de pago y auditoría de transacciones.</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Consolidación financiera por turno,
+                    métodos de pago y auditoría de transacciones.</p>
             </div>
-            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-extrabold text-xs shadow-sm self-start">
+            <button onclick="window.print()"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-extrabold text-xs shadow-sm self-start">
                 🖨️ Imprimir Reporte Z
             </button>
         </div>
 
         <!-- KPIs del Turno -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Ventas Brutas (USD)</span>
                 <p id="z-total-usd" class="text-3xl font-black text-pos-500 font-mono mt-1">$0.00</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Equivalente Total (Bs)</span>
                 <p id="z-total-bs" class="text-3xl font-black text-amber-500 font-mono mt-1">Bs. 0,00</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <span class="text-xs text-slate-500 font-semibold">Facturas Emitidas</span>
                 <p id="z-invoice-count" class="text-3xl font-black font-mono mt-1">0</p>
             </div>
@@ -263,13 +342,17 @@
 
         <!-- Desglose por Método de Pago + Últimas Facturas -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div class="md:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                <h3 class="font-extrabold text-sm border-b border-slate-200 dark:border-slate-800 pb-2">Arqueo por Método de Pago</h3>
+            <div
+                class="md:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <h3 class="font-extrabold text-sm border-b border-slate-200 dark:border-slate-800 pb-2">Arqueo por
+                    Método de Pago</h3>
                 <div id="z-methods-breakdown" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <div class="md:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                <h3 class="font-extrabold text-sm border-b border-slate-200 dark:border-slate-800 pb-2">Bitácora de Facturas del Turno</h3>
+            <div
+                class="md:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <h3 class="font-extrabold text-sm border-b border-slate-200 dark:border-slate-800 pb-2">Bitácora de
+                    Facturas del Turno</h3>
                 <div id="z-invoices-list" class="space-y-2 text-xs max-h-72 overflow-y-auto"></div>
             </div>
         </div>
@@ -278,7 +361,8 @@
     <!-- ===================================================================== -->
     <!-- MODAL TICKET / FACTURA FISCAL GENERADA                                -->
     <!-- ===================================================================== -->
-    <div id="invoice-receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="invoice-receipt-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 font-mono text-xs">
             <div class="text-center border-b border-dashed border-slate-300 pb-3 space-y-0.5">
                 <p class="font-black text-base">NEXUSPOS COMERCIAL C.A.</p>
@@ -287,14 +371,17 @@
             </div>
             <div id="rec-body-details" class="space-y-2"></div>
             <div class="pt-2 flex gap-2 font-sans">
-                <button onclick="document.getElementById('invoice-receipt-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold">Cerrar</button>
-                <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Imprimir Ticket</button>
+                <button onclick="document.getElementById('invoice-receipt-modal').classList.add('hidden')"
+                    class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold">Cerrar</button>
+                <button onclick="window.print()"
+                    class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Imprimir Ticket</button>
             </div>
         </div>
     </div>
 
     <!-- Toast -->
-    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none">
+    </div>
 
     <script>
         // =====================================================================
@@ -335,7 +422,7 @@
                     const synth = new Tone.Synth().toDestination();
                     synth.triggerAttackRelease(ok ? 'B5' : 'F2', '32n');
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // =====================================================================
@@ -663,7 +750,7 @@
             setTimeout(() => el.remove(), 3500);
         }
 
-        window.onload = function() {
+        window.onload = function () {
             renderCategoryPills();
             renderProductCatalog();
             renderCart();
@@ -672,4 +759,5 @@
         };
     </script>
 </body>
+
 </html>
