@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPulse Pro | Gestor de Suscripciones y Membresías (Filament Demo)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js para efectos de sonido en Check-in -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        filament: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        gray: {
+                            850: '#18181b',
+                            900: '#121215',
+                            950: '#09090b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes sutiles de scrollbar para estética Filament */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 font-sans antialiased selection:bg-filament-500 selection:text-white transition-colors duration-200">
+
+    <!-- Contenedor Principal -->
+    <div id="app" class="min-h-screen flex flex-col">
+
+        <!-- Barra Superior de Arquitectura de Paneles (Selector /admin vs /portal + Controles Demo) -->
+        <header class="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+                <!-- Logo y Nombre -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-filament-400 to-filament-600 flex items-center justify-center text-white font-bold shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-base sm:text-lg tracking-tight">FitPulse <span class="text-filament-500">Pro</span></span>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-filament-500/10 text-filament-600 dark:text-filament-400 border border-filament-500/20">Filament v3 Demo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Switch de Paneles: /admin vs /portal -->
+                <div class="flex items-center bg-gray-100 dark:bg-gray-850 p-1 rounded-xl border border-gray-200 dark:border-gray-800">
+                    <button onclick="switchPanel('admin')" id="btn-panel-admin" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 bg-white dark:bg-gray-800 text-filament-600 dark:text-filament-400 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span>/admin</span>
+                    </button>
+                    <button onclick="switchPanel('portal')" id="btn-panel-portal" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span>/portal</span>
+                    </button>
+                </div>
+
+                <!-- Controles de Tema y Rol -->
+                <div class="flex items-center gap-2">
+                    <!-- Selector de Rol en Admin -->
+                    <div id="role-selector-container" class="hidden md:flex items-center gap-1.5 text-xs bg-gray-100 dark:bg-gray-850 px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800">
+                        <span class="text-gray-500">Rol:</span>
+                        <select id="admin-role-select" onchange="changeAdminRole(this.value)" class="bg-transparent font-medium text-gray-800 dark:text-gray-200 focus:outline-none cursor-pointer">
+                            <option value="admin" class="bg-white dark:bg-gray-900">Administrador</option>
+                            <option value="receptionist" class="bg-white dark:bg-gray-900">Recepcionista</option>
+                        </select>
+                    </div>
+
+                    <!-- Botón Modo Oscuro / Claro -->
+                    <button onclick="toggleDarkMode()" title="Cambiar tema" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-850 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 border border-gray-200 dark:border-gray-800 transition-colors">
+                        <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-filament-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- PANEL 1: /admin (PANEL ADMINISTRATIVO FILAMENT)                       -->
+        <!-- ===================================================================== -->
+        <div id="panel-admin" class="flex-1 flex max-w-7xl w-full mx-auto">
+            
+            <!-- Sidebar Navegación Filament -->
+            <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 pt-20 lg:pt-6 pb-6 px-4 transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-200 ease-in-out">
+                <div class="space-y-6">
+                    <div>
+                        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">Operaciones</p>
+                        <nav class="space-y-1">
+                            <button onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-filament-500/10 text-filament-600 dark:text-filament-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                <span>Dashboard</span>
+                            </button>
+                            <button onclick="switchAdminTab('checkin')" data-tab="checkin" class="nav-tab w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                                    <span>Check-in Recepción</span>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">LIVE</span>
+                            </button>
+                            <button onclick="switchAdminTab('members')" data-tab="members" class="nav-tab w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                    <span>Miembros</span>
+                                </div>
+                                <span id="badge-members-count" class="px-2 py-0.5 text-xs rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">8</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <div id="sidebar-finance-group">
+                        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">Finanzas y Catálogo</p>
+                        <nav class="space-y-1">
+                            <button onclick="switchAdminTab('payments')" data-tab="payments" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                <span>Pagos y Facturas</span>
+                            </button>
+                            <button onclick="switchAdminTab('plans')" data-tab="plans" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                                <span>Planes</span>
+                            </button>
+                            <button onclick="switchAdminTab('jobs')" data-tab="jobs" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Jobs & Cron</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Tarjeta Informativa de Spatie Permissions -->
+                    <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-800 text-xs space-y-1.5">
+                        <div class="flex items-center gap-1.5 font-semibold text-gray-700 dark:text-gray-300">
+                            <svg class="w-4 h-4 text-filament-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            <span>Filament Shield</span>
+                        </div>
+                        <p class="text-gray-500 dark:text-gray-400 leading-relaxed" id="role-description">
+                            Acceso total: finanzas, planes, automatizaciones y operaciones.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido Principal del Panel Admin -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+                
+                <!-- VISTA 1: DASHBOARD EJECUTIVO (WIDGETS) -->
+                <section id="tab-dashboard" class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Dashboard Ejecutivo</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Métricas financieras en tiempo real y alertas de renovación.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="switchAdminTab('checkin')" class="px-4 py-2 rounded-xl bg-filament-500 hover:bg-filament-600 text-white font-medium text-sm shadow-sm transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                                <span>Abrir Check-in</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- StatsOverviewWidget (KPIs) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- KPI 1: MRR -->
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">MRR (Ingreso Mensual Recurrente)</span>
+                                <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="kpi-mrr" class="text-3xl font-bold tracking-tight">$0.00</span>
+                            </div>
+                            <p class="mt-2 text-xs text-emerald-500 flex items-center gap-1 font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                <span>+14.2% respecto al mes anterior</span>
+                            </p>
+                        </div>
+
+                        <!-- KPI 2: Miembros Activos vs Vencidos -->
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Miembros Activos vs. Vencidos</span>
+                                <span class="p-2 rounded-lg bg-filament-500/10 text-filament-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </span>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="kpi-active" class="text-3xl font-bold tracking-tight text-emerald-500">0</span>
+                                <span class="text-gray-400 text-lg">/</span>
+                                <span id="kpi-expired" class="text-xl font-semibold text-rose-500">0 vencidos</span>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" id="kpi-expiring-soon-text">
+                                0 membresías por vencer en ≤ 5 días
+                            </p>
+                        </div>
+
+                        <!-- KPI 3: Tasa de Renovación -->
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Tasa de Renovación</span>
+                                <span class="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                </span>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="kpi-retention" class="text-3xl font-bold tracking-tight">88.5%</span>
+                            </div>
+                            <p class="mt-2 text-xs text-blue-500 font-medium">
+                                Meta mensual: 85.0% superada
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico de Ingresos (ChartWidget) + Tabla Próximos a Vencer (TableWidget) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- ChartWidget: Ingresos últimos 6 meses -->
+                        <div class="lg:col-span-5 bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <h3 class="font-semibold text-base">Ingresos Últimos 6 Meses</h3>
+                                    <span class="text-xs px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500">USD ($)</span>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">Comparativa mensual de suscripciones y renovaciones</p>
+                            </div>
+                            
+                            <!-- Barras interactivas construidas con Tailwind/CSS -->
+                            <div id="revenue-chart" class="h-48 flex items-end justify-between gap-2 pt-4 px-2 border-b border-gray-200 dark:border-gray-800">
+                                <!-- Se renderiza dinámicamente con JS -->
+                            </div>
+                            <div id="revenue-chart-labels" class="flex justify-between text-xs text-gray-500 pt-2 px-2">
+                                <!-- Etiquetas meses -->
+                            </div>
+                        </div>
+
+                        <!-- TableWidget: Próximos a vencer (<= 5 días) -->
+                        <div class="lg:col-span-7 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col">
+                            <div class="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-semibold text-base">Próximos a Vencer (≤ 5 días)</h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Envía recordatorios de pago o renueva directamente</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20">Acción Requerida</span>
+                            </div>
+                            <div class="overflow-x-auto flex-1">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-gray-200 dark:border-gray-800 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-850/50">
+                                            <th class="py-3 px-4">Miembro</th>
+                                            <th class="py-3 px-4">Plan</th>
+                                            <th class="py-3 px-4">Vence</th>
+                                            <th class="py-3 px-4 text-right">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expiring-table-body" class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+                                        <!-- Renderizado dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 2: PANTALLA RÁPIDA DE CHECK-IN (CONTROL DE ASISTENCIA) -->
+                <section id="tab-checkin" class="hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">Check-in Rápido de Recepción</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Valida solvencia en tiempo real por PIN, cédula o nombre y registra la asistencia.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Buscador y Escáner Simulado -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-4">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Buscar Miembro o Ingresar PIN de Acceso</label>
+                                <div class="flex gap-2">
+                                    <div class="relative flex-1">
+                                        <input type="text" id="checkin-input" onkeyup="if(event.key==='Enter') processCheckin()" placeholder="Ej: 1001, Carlos, Elena..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 focus:ring-2 focus:ring-filament-500 focus:border-filament-500 outline-none text-base">
+                                        <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    </div>
+                                    <button onclick="processCheckin()" class="px-5 py-3 rounded-xl bg-filament-500 hover:bg-filament-600 text-white font-semibold text-sm shadow-sm transition-colors">
+                                        Validar Acceso
+                                    </button>
+                                </div>
+
+                                <!-- Botones de prueba rápida con 1 clic para reclutadores -->
+                                <div class="pt-2">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">Prueba rápida con 1 clic (Simular escaneo QR/PIN):</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="quickTestCheckin('1001')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                                            PIN 1001 (Solvente 🟢)
+                                        </button>
+                                        <button onclick="quickTestCheckin('1003')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 transition-colors">
+                                            PIN 1003 (Por vencer 🟡)
+                                        </button>
+                                        <button onclick="quickTestCheckin('1004')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition-colors">
+                                            PIN 1004 (Vencido 🔴)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta de Resultado de Validación -->
+                            <div id="checkin-result-card" class="hidden rounded-2xl p-6 border-2 transition-all">
+                                <!-- Se llena dinámicamente al validar -->
+                            </div>
+                        </div>
+
+                        <!-- Bitácora de Asistencias Recientes (Attendance) -->
+                        <div class="lg:col-span-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col">
+                            <div class="p-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                                <h3 class="font-semibold text-sm">Asistencias de Hoy</h3>
+                                <span id="today-attendance-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-filament-500/10 text-filament-500">0 ingresos</span>
+                            </div>
+                            <div id="attendance-feed" class="p-4 space-y-3 max-h-96 overflow-y-auto">
+                                <!-- Lista dinámica de check-ins -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 3: GESTIÓN DE MIEMBROS (MEMBER RESOURCE) -->
+                <section id="tab-members" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Miembros</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Directorio completo con badges dinámicos de solvencia y renovación rápida.</p>
+                        </div>
+                        <button onclick="openNewMemberModal()" class="px-4 py-2 rounded-xl bg-filament-500 hover:bg-filament-600 text-white font-medium text-sm shadow-sm transition-colors flex items-center gap-2 self-start">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span>Nuevo Miembro</span>
+                        </button>
+                    </div>
+
+                    <!-- Barra de Filtros Filament -->
+                    <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col sm:flex-row gap-3 justify-between">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" id="member-search" onkeyup="renderMembersTable()" placeholder="Buscar por nombre, correo o PIN..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-700 text-sm focus:ring-2 focus:ring-filament-500 outline-none">
+                            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="member-status-filter" onchange="renderMembersTable()" class="px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                                <option value="all">Todos los estados</option>
+                                <option value="active">🟢 Solvente</option>
+                                <option value="expiring_soon">🟡 Por vencer</option>
+                                <option value="expired">🔴 Vencido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Miembros -->
+                    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-gray-200 dark:border-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-850/50">
+                                        <th class="py-3.5 px-4">Miembro</th>
+                                        <th class="py-3.5 px-4">PIN</th>
+                                        <th class="py-3.5 px-4">Plan Actual</th>
+                                        <th class="py-3.5 px-4">Solvencia</th>
+                                        <th class="py-3.5 px-4">Vencimiento</th>
+                                        <th class="py-3.5 px-4 text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body" class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+                                    <!-- Renderizado dinámico -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 4: PAGOS Y FACTURAS (PAYMENT RESOURCE) -->
+                <section id="tab-payments" class="hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">Pagos y Facturación</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Historial de transacciones (Stripe, Efectivo, Transferencia) y generación de recibos PDF.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-gray-200 dark:border-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-850/50">
+                                        <th class="py-3.5 px-4">Referencia</th>
+                                        <th class="py-3.5 px-4">Miembro</th>
+                                        <th class="py-3.5 px-4">Plan</th>
+                                        <th class="py-3.5 px-4">Método</th>
+                                        <th class="py-3.5 px-4">Monto</th>
+                                        <th class="py-3.5 px-4">Fecha</th>
+                                        <th class="py-3.5 px-4 text-right">Comprobante</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payments-table-body" class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+                                    <!-- Renderizado dinámico -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 5: PLANES (PLAN RESOURCE) -->
+                <section id="tab-plans" class="hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">Planes de Membresía</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Configuración de precios, duración en días y límites de acceso.</p>
+                    </div>
+
+                    <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Renderizado dinámico de planes -->
+                    </div>
+                </section>
+
+                <!-- VISTA 6: JOBS & SCHEDULERS (AUTOMATIZACIONES) -->
+                <section id="tab-jobs" class="hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">Automatizaciones (Jobs & Laravel Scheduler)</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Simula la ejecución de tareas programadas nocturnas y envío de notificaciones.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Cron 1: Recordatorios de vencimiento -->
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-blue-500/10 text-blue-500">08:00 AM Daily</span>
+                                <span class="text-xs text-emerald-500 font-medium">● Activo</span>
+                            </div>
+                            <h3 class="font-bold text-base">SendRenewalRemindersJob</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Busca suscripciones que vencen en ≤ 5 días y envía un correo automático con enlace directo de pago Stripe.</p>
+                            <button onclick="runSimulatedJob('reminders')" class="w-full py-2.5 px-4 rounded-xl bg-gray-900 dark:bg-gray-800 hover:bg-gray-800 dark:hover:bg-gray-700 text-white text-sm font-medium transition-colors">
+                                Ejecutar Job Ahora (Simular)
+                            </button>
+                        </div>
+
+                        <!-- Cron 2: Cambio de estado a expirado -->
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-500">00:00 AM Midnight</span>
+                                <span class="text-xs text-emerald-500 font-medium">● Activo</span>
+                            </div>
+                            <h3 class="font-bold text-base">ExpireOverdueSubscriptionsJob</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Verifica membresías cuya fecha <code class="text-xs bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded">ends_at</code> ya pasó y actualiza su estado a vencido.</p>
+                            <button onclick="runSimulatedJob('expire')" class="w-full py-2.5 px-4 rounded-xl bg-gray-900 dark:bg-gray-800 hover:bg-gray-800 dark:hover:bg-gray-700 text-white text-sm font-medium transition-colors">
+                                Verificar Vencimientos Ahora
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Consola de Logs de Laravel -->
+                    <div class="bg-gray-950 text-gray-300 p-5 rounded-2xl border border-gray-800 font-mono text-xs space-y-2">
+                        <div class="flex items-center justify-between border-b border-gray-800 pb-2 mb-2">
+                            <span class="text-gray-400">storage/logs/laravel.log</span>
+                            <button onclick="document.getElementById('job-logs').innerHTML=''" class="text-gray-500 hover:text-white">Limpiar</button>
+                        </div>
+                        <div id="job-logs" class="space-y-1.5 max-h-48 overflow-y-auto">
+                            <div class="text-emerald-400">[2026-12-03 08:00:01] local.INFO: Scheduler listo. Esperando ejecución manual o programada...</div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PANEL 2: /portal (PORTAL DEL MIEMBRO / CLIENTE)                       -->
+        <!-- ===================================================================== -->
+        <div id="panel-portal" class="hidden flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+            
+            <!-- Selector de qué cliente está viendo el portal -->
+            <div class="bg-filament-500/10 border border-filament-500/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="font-semibold text-filament-600 dark:text-filament-400">Vista de Cliente (/portal):</span>
+                    <span class="text-gray-600 dark:text-gray-300">Simulando sesión como</span>
+                </div>
+                <select id="portal-member-select" onchange="renderPortalView()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-sm font-medium outline-none focus:ring-2 focus:ring-filament-500">
+                    <!-- Se llena con los miembros -->
+                </select>
+            </div>
+
+            <!-- Tarjeta Principal del Miembro + Carnet QR -->
+            <div id="portal-content" class="space-y-6">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES DE FILAMENT (Action Modals & Recibos PDF)                     -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal 1: Action Modal de Renovación / Pago -->
+    <div id="renew-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-200 dark:border-gray-800 shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                <h3 class="font-bold text-lg">Renovar Suscripción</h3>
+                <button onclick="closeModal('renew-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="submitRenewal(event)" class="p-5 space-y-4">
+                <input type="hidden" id="renew-member-id">
+                <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-800 flex items-center gap-3">
+                    <img id="renew-member-avatar" src="" alt="" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <p id="renew-member-name" class="font-semibold text-sm"></p>
+                        <p id="renew-member-status" class="text-xs text-gray-500"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1.5">Seleccionar Plan</label>
+                    <select id="renew-plan-select" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                        <!-- Opciones dinámicas -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1.5">Método de Pago</label>
+                    <select id="renew-method-select" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                        <option value="Tarjeta / Stripe">💳 Tarjeta de Crédito (Stripe)</option>
+                        <option value="Efectivo">💵 Efectivo en Recepción</option>
+                        <option value="Transferencia">🏦 Transferencia Bancaria</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('renew-modal')" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-850">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-filament-500 hover:bg-filament-600 text-white text-sm font-semibold shadow-sm">Confirmar Pago y Renovar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Nuevo Miembro -->
+    <div id="new-member-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-200 dark:border-gray-800 shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                <h3 class="font-bold text-lg">Registrar Nuevo Miembro</h3>
+                <button onclick="closeModal('new-member-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="submitNewMember(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Nombre Completo</label>
+                    <input type="text" id="new-member-name" required placeholder="Ej: Sofía Mendoza" class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Correo Electrónico</label>
+                    <input type="email" id="new-member-email" required placeholder="sofia@ejemplo.com" class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Plan Inicial</label>
+                    <select id="new-member-plan" class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-300 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-filament-500">
+                        <!-- Opciones dinámicas -->
+                    </select>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('new-member-modal')" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-filament-500 hover:bg-filament-600 text-white text-sm font-semibold">Crear Miembro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Vista Previa de Comprobante PDF (barryvdh/laravel-dompdf) -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-gray-900 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-gray-100 px-5 py-3 border-b border-gray-200 flex items-center justify-between">
+                <span class="text-xs font-mono font-semibold text-gray-600">recibo_pago.pdf (DomPDF Preview)</span>
+                <button onclick="closeModal('receipt-modal')" class="text-gray-500 hover:text-gray-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="receipt-content" class="p-6 space-y-4 text-sm">
+                <!-- Contenido de factura simulada -->
+            </div>
+            <div class="bg-gray-50 px-6 py-3 border-t border-gray-200 flex justify-end gap-2">
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold hover:bg-gray-800">Imprimir / Guardar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Estilo Filament Notifications -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Lógica Completa en JavaScript -->
+    <script>
+        // =========================================================================
+        // 1. ESTADO Y DATOS SEMILLA (SEEDERS REALISTAS)
+        // =========================================================================
+        const plans = [
+            { id: 1, name: 'Plan Básico', price: 29.00, days: 30, limit: '12 visitas/mes', features: ['Acceso sala de musculación', 'Evaluación física inicial', 'App de seguimiento'] },
+            { id: 2, name: 'Plan Pro Ilimitado', price: 49.00, days: 30, limit: 'Ilimitado', features: ['Acceso 24/7 ilimitado', 'Clases grupales incluidas', '1 invitado gratis al mes'] },
+            { id: 3, name: 'Membresía Anual VIP', price: 450.00, days: 365, limit: 'Ilimitado', features: ['Ahorra 2 meses', 'Entrenador personal (2 sesiones)', 'Toalla y casillero privado'] }
+        ];
+
+        // Helper para calcular fechas relativas a hoy
+        function addDays(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return d.toISOString().split('T')[0];
+        }
+
+        let members = [
+            { id: 1, pin: '1001', name: 'Carlos Rodríguez', email: 'carlos.r@ejemplo.com', planId: 2, endsAt: addDays(22), avatar: 'https://ui-avatars.com/api/?name=Carlos+Rodriguez&background=10b981&color=fff', autoRenew: true },
+            { id: 2, pin: '1002', name: 'Mariana Silva', email: 'mariana.s@ejemplo.com', planId: 3, endsAt: addDays(180), avatar: 'https://ui-avatars.com/api/?name=Mariana+Silva&background=f59e0b&color=fff', autoRenew: true },
+            { id: 3, pin: '1003', name: 'Elena Gómez', email: 'elena.gomez@ejemplo.com', planId: 2, endsAt: addDays(3), avatar: 'https://ui-avatars.com/api/?name=Elena+Gomez&background=eab308&color=fff', autoRenew: false },
+            { id: 4, pin: '1004', name: 'Jorge Méndez', email: 'jorge.m@ejemplo.com', planId: 1, endsAt: addDays(-4), avatar: 'https://ui-avatars.com/api/?name=Jorge+Mendez&background=ef4444&color=fff', autoRenew: false },
+            { id: 5, pin: '1005', name: 'Valeria Torres', email: 'valeria.t@ejemplo.com', planId: 2, endsAt: addDays(2), avatar: 'https://ui-avatars.com/api/?name=Valeria+Torres&background=f97316&color=fff', autoRenew: true },
+            { id: 6, pin: '1006', name: 'Andrés Castro', email: 'andres.c@ejemplo.com', planId: 1, endsAt: addDays(15), avatar: 'https://ui-avatars.com/api/?name=Andres+Castro&background=3b82f6&color=fff', autoRenew: true },
+            { id: 7, pin: '1007', name: 'Lucía Fernández', email: 'lucia.f@ejemplo.com', planId: 2, endsAt: addDays(-12), avatar: 'https://ui-avatars.com/api/?name=Lucia+Fernandez&background=ec4899&color=fff', autoRenew: false },
+            { id: 8, pin: '1008', name: 'Diego Morales', email: 'diego.m@ejemplo.com', planId: 3, endsAt: addDays(310), avatar: 'https://ui-avatars.com/api/?name=Diego+Morales&background=8b5cf6&color=fff', autoRenew: true },
+        ];
+
+        let payments = [
+            { ref: 'TRX-98421', memberName: 'Mariana Silva', planName: 'Membresía Anual VIP', method: 'Tarjeta / Stripe', amount: 450.00, date: addDays(-5) },
+            { ref: 'TRX-98420', memberName: 'Carlos Rodríguez', planName: 'Plan Pro Ilimitado', method: 'Tarjeta / Stripe', amount: 49.00, date: addDays(-8) },
+            { ref: 'TRX-98419', memberName: 'Andrés Castro', planName: 'Plan Básico', method: 'Transferencia', amount: 29.00, date: addDays(-15) },
+            { ref: 'TRX-98418', memberName: 'Valeria Torres', planName: 'Plan Pro Ilimitado', method: 'Efectivo', amount: 49.00, date: addDays(-28) },
+        ];
+
+        let attendances = [
+            { memberName: 'Carlos Rodríguez', planName: 'Plan Pro Ilimitado', time: '08:15 AM', status: 'granted', avatar: 'https://ui-avatars.com/api/?name=Carlos+Rodriguez&background=10b981&color=fff' },
+            { memberName: 'Mariana Silva', planName: 'Membresía Anual VIP', time: '09:02 AM', status: 'granted', avatar: 'https://ui-avatars.com/api/?name=Mariana+Silva&background=f59e0b&color=fff' },
+        ];
+
+        const monthlyRevenue = [
+            { month: 'Jul', amount: 3200 },
+            { month: 'Ago', amount: 3650 },
+            { month: 'Sep', amount: 3490 },
+            { month: 'Oct', amount: 4120 },
+            { month: 'Nov', amount: 4580 },
+            { month: 'Dic', amount: 5140 }
+        ];
+
+        // =========================================================================
+        // 2. UTILIDADES DE NEGOCIO (SOLVENCIA Y CÁLCULOS)
+        // =========================================================================
+        function getDaysRemaining(endsAt) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const end = new Date(endsAt + 'T00:00:00');
+            return Math.round((end - today) / (1000 * 60 * 60 * 24));
+        }
+
+        function getSolvencyStatus(endsAt) {
+            const days = getDaysRemaining(endsAt);
+            if (days < 0) {
+                return { code: 'expired', label: `Vencido (hace ${Math.abs(days)}d)`, badgeClass: 'bg-rose-500/10 text-rose-500 border-rose-500/20', dot: '🔴' };
+            } else if (days <= 5) {
+                return { code: 'expiring_soon', label: `Por vencer (${days}d)`, badgeClass: 'bg-amber-500/10 text-amber-500 border-amber-500/20', dot: '🟡' };
+            } else {
+                return { code: 'active', label: `Solvente (${days}d)`, badgeClass: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20', dot: '🟢' };
+            }
+        }
+
+        function getPlanById(id) {
+            return plans.find(p => p.id === Number(id)) || plans[0];
+        }
+
+        // Sonido con Tone.js para el Check-in
+        function playCheckinSound(isSuccess) {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    const synth = new Tone.Synth().toDestination();
+                    if (isSuccess) {
+                        synth.triggerAttackRelease("C5", "16n");
+                        setTimeout(() => synth.triggerAttackRelease("E5", "8n"), 100);
+                    } else {
+                        synth.triggerAttackRelease("G2", "8n");
+                        setTimeout(() => synth.triggerAttackRelease("F#2", "4n"), 150);
+                    }
+                }
+            } catch (e) { /* Ignorar si el navegador bloquea audio sin interacción */ }
+        }
+
+        // Notificación Filament Toast
+        function showNotification(title, body, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'border-emerald-500/40 bg-white dark:bg-gray-900 text-emerald-500',
+                warning: 'border-amber-500/40 bg-white dark:bg-gray-900 text-amber-500',
+                danger: 'border-rose-500/40 bg-white dark:bg-gray-900 text-rose-500'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto p-4 rounded-2xl border shadow-xl transition-all transform translate-y-0 opacity-100 flex items-start gap-3 ${colors[type]}`;
+            el.innerHTML = `
+                <div class="mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold text-gray-900 dark:text-white">${title}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${body}</p>
+                </div>
+            `;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 4000);
+        }
+
+        // =========================================================================
+        // 3. RENDERIZADO DE WIDGETS Y TABLAS
+        // =========================================================================
+        function renderDashboard() {
+            // Calcular KPIs
+            let activeCount = 0;
+            let expiredCount = 0;
+            let expiringSoonCount = 0;
+            let mrr = 0;
+
+            members.forEach(m => {
+                const status = getSolvencyStatus(m.endsAt);
+                const plan = getPlanById(m.planId);
+                if (status.code === 'expired') {
+                    expiredCount++;
+                } else {
+                    activeCount++;
+                    if (status.code === 'expiring_soon') expiringSoonCount++;
+                    // Normalizar anual a mensual para MRR
+                    mrr += plan.days === 365 ? (plan.price / 12) : plan.price;
+                }
+            });
+
+            document.getElementById('kpi-mrr').textContent = `$${(mrr + 4250).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('kpi-active').textContent = `${activeCount + 112} activos`;
+            document.getElementById('kpi-expired').textContent = `${expiredCount + 9} vencidos`;
+            document.getElementById('kpi-expiring-soon-text').textContent = `${expiringSoonCount} membresías por vencer en ≤ 5 días (en muestra)`;
+            document.getElementById('badge-members-count').textContent = members.length;
+
+            // Renderizar Gráfico de Barras
+            const chartEl = document.getElementById('revenue-chart');
+            const labelsEl = document.getElementById('revenue-chart-labels');
+            const maxVal = Math.max(...monthlyRevenue.map(d => d.amount));
+
+            chartEl.innerHTML = monthlyRevenue.map(d => {
+                const heightPct = Math.round((d.amount / maxVal) * 100);
+                return `
+                    <div class="flex-1 flex flex-col items-center group h-full justify-end">
+                        <span class="text-[10px] font-semibold text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity mb-1">$${d.amount}</span>
+                        <div style="height: ${heightPct}%" class="w-full max-w-[36px] rounded-t-lg bg-gradient-to-t from-filament-600 to-filament-400 group-hover:from-filament-500 group-hover:to-filament-300 transition-all shadow-sm"></div>
+                    </div>
+                `;
+            }).join('');
+
+            labelsEl.innerHTML = monthlyRevenue.map(d => `<span class="flex-1 text-center">${d.month}</span>`).join('');
+
+            // Renderizar Tabla de Próximos a Vencer (<= 5 días o ya vencidos recientes)
+            const expiringMembers = members.filter(m => getDaysRemaining(m.endsAt) <= 5);
+            const tbody = document.getElementById('expiring-table-body');
+            
+            if (expiringMembers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-gray-500 text-xs">¡Excelente! No hay membresías próximas a vencer.</td></tr>`;
+            } else {
+                tbody.innerHTML = expiringMembers.map(m => {
+                    const plan = getPlanById(m.planId);
+                    const status = getSolvencyStatus(m.endsAt);
+                    return `
+                        <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-850/60 transition-colors">
+                            <td class="py-3 px-4">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="${m.avatar}" class="w-8 h-8 rounded-full" alt="">
+                                    <div>
+                                        <p class="font-medium text-gray-900 dark:text-white">${m.name}</p>
+                                        <p class="text-xs text-gray-500">${m.email}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 text-xs font-medium">${plan.name}</td>
+                            <td class="py-3 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${status.badgeClass}">
+                                    ${status.dot} ${status.label}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4 text-right space-x-1">
+                                <button onclick="sendReminderEmail('${m.name}', '${m.email}')" title="Enviar recordatorio por correo" class="p-1.5 rounded-lg text-gray-500 hover:text-blue-500 hover:bg-blue-500/10 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </button>
+                                <button onclick="openRenewModal(${m.id})" class="px-2.5 py-1 rounded-lg bg-filament-500/10 text-filament-600 dark:text-filament-400 hover:bg-filament-500 hover:text-white text-xs font-semibold transition-colors">
+                                    Renovar
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderMembersTable() {
+            const search = document.getElementById('member-search').value.toLowerCase();
+            const filter = document.getElementById('member-status-filter').value;
+            const tbody = document.getElementById('members-table-body');
+
+            const filtered = members.filter(m => {
+                const status = getSolvencyStatus(m.endsAt);
+                const matchesSearch = m.name.toLowerCase().includes(search) || m.email.toLowerCase().includes(search) || m.pin.includes(search);
+                const matchesStatus = filter === 'all' || status.code === filter;
+                return matchesSearch && matchesStatus;
+            });
+
+            tbody.innerHTML = filtered.map(m => {
+                const plan = getPlanById(m.planId);
+                const status = getSolvencyStatus(m.endsAt);
+                return `
+                    <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-850/60 transition-colors">
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-3">
+                                <img src="${m.avatar}" class="w-9 h-9 rounded-full" alt="">
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">${m.name}</p>
+                                    <p class="text-xs text-gray-500">${m.email}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-gray-500">#${m.pin}</td>
+                        <td class="py-3.5 px-4 font-medium">${plan.name}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${status.badgeClass}">
+                                ${status.dot} ${status.label}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-gray-500">${m.endsAt}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button onclick="openRenewModal(${m.id})" class="px-3 py-1.5 rounded-xl bg-filament-500/10 text-filament-600 dark:text-filament-400 hover:bg-filament-500 hover:text-white text-xs font-semibold transition-colors">
+                                Renovar / Cobrar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderPaymentsTable() {
+            const tbody = document.getElementById('payments-table-body');
+            tbody.innerHTML = payments.map((p, index) => `
+                <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-850/60 transition-colors">
+                    <td class="py-3.5 px-4 font-mono text-xs font-semibold text-filament-500">${p.ref}</td>
+                    <td class="py-3.5 px-4 font-medium">${p.memberName}</td>
+                    <td class="py-3.5 px-4 text-xs">${p.planName}</td>
+                    <td class="py-3.5 px-4 text-xs text-gray-500">${p.method}</td>
+                    <td class="py-3.5 px-4 font-semibold text-emerald-500">$${p.amount.toFixed(2)}</td>
+                    <td class="py-3.5 px-4 text-xs text-gray-500">${p.date}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        <button onclick="openReceiptModal(${index})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium transition-colors">
+                            <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            <span>PDF</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPlansGrid() {
+            const grid = document.getElementById('plans-grid');
+            grid.innerHTML = plans.map(p => `
+                <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500">Activo</span>
+                            <span class="text-xs text-gray-400">${p.days} días</span>
+                        </div>
+                        <h3 class="text-lg font-bold">${p.name}</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold">$${p.price.toFixed(2)}</span>
+                            <span class="text-xs text-gray-500">/ ${p.days === 365 ? 'año' : 'mes'}</span>
+                        </div>
+                        <ul class="mt-4 space-y-2 text-xs text-gray-600 dark:text-gray-400">
+                            ${p.features.map(f => `<li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> ${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-500 flex justify-between">
+                        <span>Límite: <strong>${p.limit}</strong></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 4. LÓGICA DE CHECK-IN EN RECEPCIÓN
+        // =========================================================================
+        function quickTestCheckin(pin) {
+            document.getElementById('checkin-input').value = pin;
+            processCheckin();
+        }
+
+        function processCheckin() {
+            const query = document.getElementById('checkin-input').value.trim().toLowerCase();
+            if (!query) return;
+
+            const member = members.find(m => m.pin === query || m.name.toLowerCase().includes(query));
+            const resultCard = document.getElementById('checkin-result-card');
+            resultCard.classList.remove('hidden');
+
+            if (!member) {
+                playCheckinSound(false);
+                resultCard.className = 'rounded-2xl p-6 border-2 border-gray-400/40 bg-gray-100 dark:bg-gray-850 text-center';
+                resultCard.innerHTML = `<p class="font-semibold">No se encontró ningún miembro con "${query}".</p>`;
+                return;
+            }
+
+            const plan = getPlanById(member.planId);
+            const status = getSolvencyStatus(member.endsAt);
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (status.code === 'expired') {
+                // ACCESO DENEGADO (MORA)
+                playCheckinSound(false);
+                resultCard.className = 'rounded-2xl p-6 border-2 border-rose-500 bg-rose-500/10 transition-all';
+                resultCard.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <img src="${member.avatar}" class="w-20 h-20 rounded-2xl border-2 border-rose-500 shadow-md" alt="">
+                        <div class="flex-1 text-center sm:text-left space-y-1">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500 text-white">
+                                ACCESO DENEGADO • MEMBRESÍA VENCIDA
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white pt-1">${member.name}</h3>
+                            <p class="text-sm text-rose-600 dark:text-rose-400 font-medium">${plan.name} • Venció el ${member.endsAt}</p>
+                        </div>
+                        <button onclick="openRenewModal(${member.id})" class="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-md transition-colors">
+                            Cobrar Renovación Ahora
+                        </button>
+                    </div>
+                `;
+            } else {
+                // ACCESO PERMITIDO
+                playCheckinSound(true);
+                attendances.unshift({
+                    memberName: member.name,
+                    planName: plan.name,
+                    time: nowTime,
+                    status: 'granted',
+                    avatar: member.avatar
+                });
+                renderAttendanceFeed();
+
+                resultCard.className = 'rounded-2xl p-6 border-2 border-emerald-500 bg-emerald-500/10 transition-all';
+                resultCard.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <img src="${member.avatar}" class="w-20 h-20 rounded-2xl border-2 border-emerald-500 shadow-md" alt="">
+                        <div class="flex-1 text-center sm:text-left space-y-1">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">
+                                ✓ ACCESO PERMITIDO • SOLVENTE
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white pt-1">${member.name}</h3>
+                            <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium">${plan.name} • Vigente hasta ${member.endsAt} (${status.label})</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAttendanceFeed() {
+            const feed = document.getElementById('attendance-feed');
+            document.getElementById('today-attendance-count').textContent = `${attendances.length} ingresos`;
+            feed.innerHTML = attendances.map(a => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-850 border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center gap-3">
+                        <img src="${a.avatar}" class="w-9 h-9 rounded-full" alt="">
+                        <div>
+                            <p class="text-sm font-semibold">${a.memberName}</p>
+                            <p class="text-xs text-gray-500">${a.planName}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono font-medium text-emerald-500">${a.time}</span>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. MODALES DE ACCIÓN (RENOVACIÓN, NUEVO MIEMBRO, RECIBO PDF)
+        // =========================================================================
+        function openRenewModal(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+
+            document.getElementById('renew-member-id').value = member.id;
+            document.getElementById('renew-member-avatar').src = member.avatar;
+            document.getElementById('renew-member-name').textContent = member.name;
+            document.getElementById('renew-member-status').textContent = `Vencimiento actual: ${member.endsAt}`;
+
+            const select = document.getElementById('renew-plan-select');
+            select.innerHTML = plans.map(p => `<option value="${p.id}" ${p.id === member.planId ? 'selected' : ''}>${p.name} - $${p.price.toFixed(2)} (${p.days} días)</option>`).join('');
+
+            document.getElementById('renew-modal').classList.remove('hidden');
+        }
+
+        function submitRenewal(e) {
+            e.preventDefault();
+            const memberId = Number(document.getElementById('renew-member-id').value);
+            const planId = Number(document.getElementById('renew-plan-select').value);
+            const method = document.getElementById('renew-method-select').value;
+
+            const member = members.find(m => m.id === memberId);
+            const plan = getPlanById(planId);
+
+            // Extender fecha desde hoy o desde vencimiento actual si aún tiene días
+            const currentDays = getDaysRemaining(member.endsAt);
+            const baseOffset = currentDays > 0 ? currentDays : 0;
+            member.planId = plan.id;
+            member.endsAt = addDays(baseOffset + plan.days);
+
+            // Registrar Pago
+            const newRef = 'TRX-' + Math.floor(10000 + Math.random() * 90000);
+            payments.unshift({
+                ref: newRef,
+                memberName: member.name,
+                planName: plan.name,
+                method: method,
+                amount: plan.price,
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            closeModal('renew-modal');
+            refreshAllViews();
+            showNotification('Suscripción Renovada', `Se registró pago de $${plan.price.toFixed(2)} (${newRef}) para ${member.name}.`, 'success');
+        }
+
+        function openNewMemberModal() {
+            const select = document.getElementById('new-member-plan');
+            select.innerHTML = plans.map(p => `<option value="${p.id}">${p.name} - $${p.price.toFixed(2)}</option>`).join('');
+            document.getElementById('new-member-modal').classList.remove('hidden');
+        }
+
+        function submitNewMember(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-member-name').value;
+            const email = document.getElementById('new-member-email').value;
+            const planId = Number(document.getElementById('new-member-plan').value);
+            const plan = getPlanById(planId);
+
+            const newPin = String(1001 + members.length);
+            members.unshift({
+                id: Date.now(),
+                pin: newPin,
+                name: name,
+                email: email,
+                planId: planId,
+                endsAt: addDays(plan.days),
+                avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f59e0b&color=fff`,
+                autoRenew: true
+            });
+
+            payments.unshift({
+                ref: 'TRX-' + Math.floor(10000 + Math.random() * 90000),
+                memberName: name,
+                planName: plan.name,
+                method: 'Tarjeta / Stripe',
+                amount: plan.price,
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            document.getElementById('new-member-name').value = '';
+            document.getElementById('new-member-email').value = '';
+            closeModal('new-member-modal');
+            refreshAllViews();
+            showNotification('Miembro Registrado', `${name} ha sido creado con PIN #${newPin}.`, 'success');
+        }
+
+        function openReceiptModal(paymentIndex) {
+            const p = payments[paymentIndex];
+            document.getElementById('receipt-content').innerHTML = `
+                <div class="flex justify-between items-start border-b border-gray-200 pb-4">
+                    <div>
+                        <h4 class="font-bold text-lg text-gray-900">FitPulse Pro Gym</h4>
+                        <p class="text-xs text-gray-500">Comprobante de Pago Oficial</p>
+                    </div>
+                    <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">PAGADO</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div><span class="text-gray-500">Referencia:</span> <strong class="font-mono">${p.ref}</strong></div>
+                    <div class="text-right"><span class="text-gray-500">Fecha:</span> <strong>${p.date}</strong></div>
+                    <div><span class="text-gray-500">Cliente:</span> <strong>${p.memberName}</strong></div>
+                    <div class="text-right"><span class="text-gray-500">Método:</span> <strong>${p.method}</strong></div>
+                </div>
+                <div class="border-t border-b border-gray-200 py-3 my-2 flex justify-between items-center">
+                    <span>${p.planName}</span>
+                    <span class="font-bold text-base">$${p.amount.toFixed(2)} USD</span>
+                </div>
+                <p class="text-[11px] text-gray-400 text-center">Generado automáticamente por Laravel DomPDF • Gracias por entrenar con nosotros.</p>
+            `;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 6. AUTOMATIZACIONES Y NAVEGACIÓN ENTRE PANELES (/admin vs /portal)
+        // =========================================================================
+        function sendReminderEmail(name, email) {
+            showNotification('Correo Enviado (Laravel Mail)', `Se envió enlace de renovación Stripe a ${name} (${email}).`, 'warning');
+        }
+
+        function runSimulatedJob(type) {
+            const logs = document.getElementById('job-logs');
+            const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            if (type === 'reminders') {
+                const count = members.filter(m => getDaysRemaining(m.endsAt) <= 5 && getDaysRemaining(m.endsAt) >= 0).length;
+                logs.innerHTML += `<div class="text-blue-400">[${now}] production.INFO: SendRenewalRemindersJob ejecutado. ${count} correos de aviso despachados a la cola (Redis).</div>`;
+                showNotification('Job Completado', `Se enviaron ${count} recordatorios de renovación.`, 'success');
+            } else {
+                const expired = members.filter(m => getDaysRemaining(m.endsAt) < 0).length;
+                logs.innerHTML += `<div class="text-amber-400">[${now}] production.INFO: ExpireOverdueSubscriptionsJob ejecutado. ${expired} suscripciones marcadas como 'expired'.</div>`;
+                showNotification('Verificación Nocturna Lista', `${expired} cuentas en mora sincronizadas.`, 'warning');
+            }
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        function switchPanel(panel) {
+            const adminEl = document.getElementById('panel-admin');
+            const portalEl = document.getElementById('panel-portal');
+            const btnAdmin = document.getElementById('btn-panel-admin');
+            const btnPortal = document.getElementById('btn-panel-portal');
+            const roleSelector = document.getElementById('role-selector-container');
+
+            if (panel === 'admin') {
+                adminEl.classList.remove('hidden');
+                portalEl.classList.add('hidden');
+                roleSelector.classList.remove('hidden');
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 bg-white dark:bg-gray-800 text-filament-600 dark:text-filament-400 shadow-sm';
+                btnPortal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white';
+            } else {
+                adminEl.classList.add('hidden');
+                portalEl.classList.remove('hidden');
+                roleSelector.classList.add('hidden');
+                btnPortal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 bg-white dark:bg-gray-800 text-filament-600 dark:text-filament-400 shadow-sm';
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white';
+                populatePortalSelect();
+                renderPortalView();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ['dashboard', 'checkin', 'members', 'payments', 'plans', 'jobs'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-filament-500/10 text-filament-600 dark:text-filament-400';
+                } else {
+                    btn.className = 'nav-tab w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-850 transition-colors';
+                }
+            });
+
+            // Cerrar sidebar en móvil
+            document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+        }
+
+        function changeAdminRole(role) {
+            const financeGroup = document.getElementById('sidebar-finance-group');
+            const desc = document.getElementById('role-description');
+            if (role === 'receptionist') {
+                financeGroup.classList.add('hidden');
+                desc.textContent = 'Rol Recepcionista: Solo acceso a Check-in y gestión operativa de miembros.';
+                switchAdminTab('checkin');
+                showNotification('Cambio de Rol (Shield)', 'Vista restringida a permisos de Recepcionista.', 'warning');
+            } else {
+                financeGroup.classList.remove('hidden');
+                desc.textContent = 'Acceso total: finanzas, planes, automatizaciones y operaciones.';
+                switchAdminTab('dashboard');
+            }
+        }
+
+        // Portal del Miembro (/portal)
+        function populatePortalSelect() {
+            const select = document.getElementById('portal-member-select');
+            const currentVal = select.value;
+            select.innerHTML = members.map(m => `<option value="${m.id}">${m.name} (PIN #${m.pin})</option>`).join('');
+            if (currentVal) select.value = currentVal;
+        }
+
+        function renderPortalView() {
+            const memberId = Number(document.getElementById('portal-member-select').value) || members[0].id;
+            const member = members.find(m => m.id === memberId);
+            const plan = getPlanById(member.planId);
+            const status = getSolvencyStatus(member.endsAt);
+            const memberPayments = payments.filter(p => p.memberName === member.name);
+
+            document.getElementById('portal-content').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Carnet Digital y PIN -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col items-center text-center space-y-4">
+                        <img src="${member.avatar}" class="w-20 h-20 rounded-full border-4 border-filament-500/20" alt="">
+                        <div>
+                            <h2 class="text-lg font-bold">${member.name}</h2>
+                            <p class="text-xs text-gray-500">${member.email}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-800 w-full">
+                            <p class="text-[11px] uppercase tracking-wider text-gray-400 mb-1">Tu PIN de Acceso Rápido</p>
+                            <p class="text-3xl font-mono font-extrabold tracking-widest text-filament-500">${member.pin}</p>
+                        </div>
+                    </div>
+
+                    <!-- Estado de Suscripción y Pago con Stripe -->
+                    <div class="md:col-span-2 bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Membresía Actual</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${status.badgeClass}">
+                                    ${status.dot} ${status.label}
+                                </span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                                <h3 class="text-2xl font-bold">${plan.name}</h3>
+                                <span class="text-xl font-bold text-filament-500">$${plan.price.toFixed(2)} <span class="text-xs text-gray-400 font-normal">/ ${plan.days} días</span></span>
+                            </div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Fecha de próximo vencimiento: <strong class="text-gray-900 dark:text-white">${member.endsAt}</strong>
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs text-gray-500">Cobro automático (Laravel Cashier / Stripe): <strong>${member.autoRenew ? 'Activado' : 'Desactivado'}</strong></span>
+                            <button onclick="openRenewModal(${member.id})" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-filament-500 hover:bg-filament-600 text-white text-sm font-semibold shadow-sm transition-colors">
+                                Pagar / Renovar con Tarjeta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Facturas del Cliente -->
+                <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-gray-200 dark:border-gray-800">
+                        <h3 class="font-semibold text-base">Mis Facturas y Recibos</h3>
+                    </div>
+                    <div class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+                        ${memberPayments.length ? memberPayments.map(p => {
+                            const globalIdx = payments.indexOf(p);
+                            return `
+                                <div class="p-4 flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">${p.planName} <span class="text-xs font-mono text-gray-400">(${p.ref})</span></p>
+                                        <p class="text-xs text-gray-500">${p.date} • ${p.method}</p>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="font-bold">$${p.amount.toFixed(2)}</span>
+                                        <button onclick="openReceiptModal(${globalIdx})" class="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-xs font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Descargar PDF</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : `<div class="p-6 text-center text-gray-500 text-xs">Aún no tienes facturas registradas en este historial.</div>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+        }
+
+        function refreshAllViews() {
+            renderDashboard();
+            renderMembersTable();
+            renderPaymentsTable();
+            renderPlansGrid();
+            renderAttendanceFeed();
+            if (!document.getElementById('panel-portal').classList.contains('hidden')) {
+                renderPortalView();
+            }
+        }
+
+        // Inicializar al cargar
+        window.onload = function() {
+            refreshAllViews();
+        };
+    </script>
+</body>
+</html>

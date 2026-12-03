@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleCore HR | Asistencia, Nómina y Vacaciones (Laravel + Filament v3)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        hr: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        slate: {
+                            850: '#161b26',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIOR: ROL (JEFATURA RRHH VS EMPLEADO) + RELOJ EN VIVO       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Marca -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-hr-400 to-hr-600 text-slate-950 font-mono font-black text-xs flex items-center justify-center shadow-sm">
+                    HR
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight">People<span class="text-hr-500">Core</span> HR</span>
+                        <span class="hidden lg:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-hr-500/10 text-hr-500 border border-hr-500/20">Laravel • Filament v3 • PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Rol RBAC (Jefatura RRHH vs Colaborador) -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-850 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                    <span class="hidden sm:inline text-slate-400">Sesión:</span>
+                    <select id="hr-role-select" onchange="switchHrRole()" class="bg-transparent font-bold text-hr-500 outline-none cursor-pointer">
+                        <option value="manager" class="bg-white dark:bg-slate-900">👔 Jefatura RRHH (Aprobador & Nómina)</option>
+                        <option value="employee" class="bg-white dark:bg-slate-900">👩‍💻 Colaborador (Autogestión)</option>
+                    </select>
+                </div>
+
+                <button onclick="document.documentElement.classList.toggle('dark')" title="Alternar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sub-barra de Módulos RRHH -->
+        <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+                <div class="flex items-center gap-1.5 text-xs font-bold whitespace-nowrap">
+                    <button onclick="switchHrTab('attendance')" id="htab-attendance" class="px-3.5 py-1.5 rounded-xl bg-hr-500 text-slate-950 font-extrabold transition-colors">
+                        ⏱️ Control de Asistencia
+                    </button>
+                    <button onclick="switchHrTab('leaves')" id="htab-leaves" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+                        <span>🌴 Vacaciones & Permisos</span>
+                        <span id="pending-leaves-badge" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">0</span>
+                    </button>
+                    <button onclick="switchHrTab('payroll')" id="htab-payroll" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                        💵 Nómina & Recibos
+                    </button>
+                    <button onclick="switchHrTab('directory')" id="htab-directory" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                        🏢 Directorio por Departamento
+                    </button>
+                </div>
+
+                <span id="live-hr-clock" class="hidden md:inline font-mono text-xs text-slate-400">09:19:00 AM</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 1: CONTROL DE ASISTENCIA (MARCAJE ENTRADA / SALIDA)            -->
+    <!-- ===================================================================== -->
+    <main id="view-attendance" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        
+        <!-- KPIs de Asistencia -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <span class="text-xs text-slate-500 font-semibold">Plantilla Activa</span>
+                <p id="kpi-total-staff" class="text-2xl sm:text-3xl font-black mt-1">6</p>
+                <span class="text-[11px] text-slate-400">4 departamentos</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <span class="text-xs text-slate-500 font-semibold">Presentes Hoy</span>
+                <p id="kpi-present-today" class="text-2xl sm:text-3xl font-black text-emerald-500 mt-1">0</p>
+                <span class="text-[11px] text-emerald-500 font-semibold">Jornada en curso</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <span class="text-xs text-slate-500 font-semibold">En Vacaciones / Permiso</span>
+                <p id="kpi-on-leave" class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">1</p>
+                <span class="text-[11px] text-slate-400">Aprobado por jefatura</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <span class="text-xs text-slate-500 font-semibold">Puntualidad Mensual</span>
+                <p class="text-2xl sm:text-3xl font-black text-hr-500 mt-1">96.8%</p>
+                <span class="text-[11px] text-slate-400">Meta corporativa: 95%</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Reloj Biométrico / Web Clock-In (5 cols) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-hr-500/10 text-hr-500 border border-hr-500/20">Terminal Web de Marcaje</span>
+                    <span class="text-[11px] font-mono text-emerald-500">● IP Corporativa OK</span>
+                </div>
+                <div>
+                    <h2 class="text-lg font-extrabold">Registro de Entrada y Salida</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecciona un colaborador para registrar su marcaje con marca de tiempo y cálculo de horas.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Colaborador</label>
+                    <select id="clock-employee-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button onclick="registerClockEvent('in')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm transition-colors">
+                        ▶ Marcar Entrada
+                    </button>
+                    <button onclick="registerClockEvent('out')" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow-sm transition-colors">
+                        ⏹ Marcar Salida
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla de Asistencia del Día (7 cols) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                    <h3 class="font-bold text-base">Bitácora de Asistencia (Hoy)</h3>
+                    <span class="text-xs font-mono text-slate-400">Turno 08:00 AM - 05:00 PM</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                                <th class="py-3 px-4">Colaborador</th>
+                                <th class="py-3 px-4">Entrada</th>
+                                <th class="py-3 px-4">Salida</th>
+                                <th class="py-3 px-4">Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 2: VACACIONES Y PERMISOS (FLUJO DE APROBACIÓN JEFATURA)        -->
+    <!-- ===================================================================== -->
+    <section id="view-leaves" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Vacaciones y Permisos</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" id="leaves-subtitle">Flujo de solicitudes con validación de saldo de días y aprobación de jefatura.</p>
+            </div>
+            <button onclick="openNewLeaveModal()" class="px-4 py-2.5 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold text-xs shadow-sm self-start">
+                + Nueva Solicitud
+            </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                            <th class="py-3.5 px-4">Colaborador</th>
+                            <th class="py-3.5 px-4">Tipo</th>
+                            <th class="py-3.5 px-4">Fechas y Días</th>
+                            <th class="py-3.5 px-4">Saldo Disponible</th>
+                            <th class="py-3.5 px-4">Estado</th>
+                            <th class="py-3.5 px-4 text-right">Acciones Jefatura</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaves-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 3: CÁLCULO AUTOMÁTICO DE NÓMINA Y RECIBOS DE PAGO              -->
+    <!-- ===================================================================== -->
+    <section id="view-payroll" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Nómina Quincenal & Recibos de Pago</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Cálculo automático de salario base, bonos por productividad, deducciones de ley y neto a pagar.</p>
+            </div>
+            <button onclick="showToast('Nómina Procesada', 'Se recalcularon asignaciones y deducciones del período actual.')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm self-start">
+                ⚡ Recalcular Período Actual
+            </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50 dark:bg-slate-850 font-bold">
+                            <th class="py-3.5 px-4">Empleado</th>
+                            <th class="py-3.5 px-4">Cargo / Dpto.</th>
+                            <th class="py-3.5 px-4">Sueldo Base (Quinc.)</th>
+                            <th class="py-3.5 px-4">Bonos (+)</th>
+                            <th class="py-3.5 px-4">Deducciones (-)</th>
+                            <th class="py-3.5 px-4">Neto a Pagar</th>
+                            <th class="py-3.5 px-4 text-right">Recibo PDF</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payroll-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 4: DIRECTORIO DE PERSONAL POR DEPARTAMENTO                     -->
+    <!-- ===================================================================== -->
+    <section id="view-directory" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Directorio Corporativo</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Organigrama por departamento, extensión interna y saldo de vacaciones.</p>
+            </div>
+            <select id="directory-dept-filter" onchange="renderDirectoryGrid()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold outline-none self-start">
+                <option value="all">Todos los Departamentos</option>
+                <option value="Tecnología & Sistemas">Tecnología & Sistemas</option>
+                <option value="Operaciones & Logística">Operaciones & Logística</option>
+                <option value="Finanzas & Contabilidad">Finanzas & Contabilidad</option>
+                <option value="Talento Humano">Talento Humano</option>
+            </select>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SOLICITAR VACACIONES / PERMISO                               -->
+    <!-- ===================================================================== -->
+    <div id="new-leave-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Solicitar Vacaciones o Permiso</h3>
+                <button onclick="closeModal('new-leave-modal')" class="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+            </div>
+            <form onsubmit="submitNewLeave(event)" class="p-5 space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-500 mb-1">Colaborador *</label>
+                    <select id="leave-emp-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-500 mb-1">Tipo de Solicitud *</label>
+                        <select id="leave-type-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
+                            <option value="Vacaciones Anuales">🌴 Vacaciones Anuales</option>
+                            <option value="Permiso Médico">🏥 Permiso Médico</option>
+                            <option value="Permiso Personal">📋 Permiso Personal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-500 mb-1">Días Solicitados *</label>
+                        <input type="number" id="leave-days-input" min="1" max="15" value="3" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-500 mb-1">Motivo / Observaciones *</label>
+                    <textarea id="leave-reason-input" rows="2" required placeholder="Ej: Descanso anual programado con entrega de pendientes..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 outline-none"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('new-leave-modal')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-hr-500 hover:bg-hr-600 text-slate-950 font-extrabold">Enviar a Jefatura</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: RECIBO DE PAGO PDF (DOMPDF PREVIEW)                          -->
+    <!-- ===================================================================== -->
+    <div id="payslip-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                    <p class="font-black text-base text-slate-900">RECIBO DE PAGO DE NÓMINA</p>
+                    <p class="text-[11px] text-slate-500">Período: 1ra Quincena Diciembre 2026</p>
+                </div>
+                <button onclick="closeModal('payslip-modal')" class="text-slate-400 hover:text-slate-900 font-bold">✕</button>
+            </div>
+            <div id="payslip-body" class="space-y-3"></div>
+            <div class="pt-2 flex gap-2">
+                <button onclick="closeModal('payslip-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold">Cerrar</button>
+                <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold">Imprimir / PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <script>
+        // =====================================================================
+        // 1. DATOS SEMILLA DE EMPLEADOS, ASISTENCIA, VACACIONES Y NÓMINA
+        // =====================================================================
+        let hrRole = 'manager'; // manager | employee
+
+        const employees = [
+            { id: 1, name: 'Valeria Mendoza', role: 'Senior Backend Developer', dept: 'Tecnología & Sistemas', ext: '104', email: 'v.mendoza@empresa.com', baseMonthly: 1800, bonus: 150, vacationDays: 14, status: 'present', checkIn: '07:55 AM', checkOut: '--:--' },
+            { id: 2, name: 'Carlos Rodríguez', role: 'DevOps & SysAdmin Apache', dept: 'Tecnología & Sistemas', ext: '108', email: 'c.rodriguez@empresa.com', baseMonthly: 1650, bonus: 120, vacationDays: 11, status: 'present', checkIn: '08:02 AM', checkOut: '--:--' },
+            { id: 3, name: 'Mariana Silva', role: 'Coordinadora de Logística', dept: 'Operaciones & Logística', ext: '201', email: 'm.silva@empresa.com', baseMonthly: 1300, bonus: 100, vacationDays: 9, status: 'on_leave', checkIn: 'Vacaciones', checkOut: 'Vacaciones' },
+            { id: 4, name: 'Jorge Méndez', role: 'Analista Contable Senior', dept: 'Finanzas & Contabilidad', ext: '305', email: 'j.mendez@empresa.com', baseMonthly: 1250, bonus: 80, vacationDays: 15, status: 'present', checkIn: '07:50 AM', checkOut: '--:--' },
+            { id: 5, name: 'Elena Gómez', role: 'Especialista de Selección', dept: 'Talento Humano', ext: '402', email: 'e.gomez@empresa.com', baseMonthly: 1150, bonus: 90, vacationDays: 12, status: 'pending', checkIn: 'Sin marcar', checkOut: '--:--' },
+            { id: 6, name: 'Andrés Castro', role: 'Supervisor de Almacén', dept: 'Operaciones & Logística', ext: '214', email: 'a.castro@empresa.com', baseMonthly: 1100, bonus: 75, vacationDays: 8, status: 'present', checkIn: '08:04 AM', checkOut: '--:--' }
+        ];
+
+        let leaveRequests = [
+            { id: 501, empId: 2, type: 'Vacaciones Anuales', dates: '15/12/2026 al 19/12/2026', days: 5, reason: 'Vacaciones familiares de fin de año', status: 'pending' },
+            { id: 502, empId: 5, type: 'Permiso Médico', dates: '04/12/2026', days: 1, reason: 'Consulta odontológica programada', status: 'pending' },
+            { id: 503, empId: 3, type: 'Vacaciones Anuales', dates: '01/12/2026 al 05/12/2026', days: 5, reason: 'Descanso anual aprobado', status: 'approved' }
+        ];
+
+        // Reloj en vivo
+        setInterval(() => {
+            const el = document.getElementById('live-hr-clock');
+            if (el) el.textContent = new Date().toLocaleTimeString();
+        }, 1000);
+
+        function switchHrRole() {
+            hrRole = document.getElementById('hr-role-select').value;
+            document.getElementById('leaves-subtitle').textContent = hrRole === 'manager'
+                ? 'Modo Jefatura RRHH: Puedes aprobar o rechazar solicitudes y descontar días automáticamente.'
+                : 'Modo Colaborador: Visualiza el estatus de tus solicitudes o registra una nueva petición.';
+            renderLeavesTable();
+            showToast('Cambio de Rol', hrRole === 'manager' ? 'Sesión activa como Jefatura RRHH.' : 'Sesión activa como Colaborador.');
+        }
+
+        // =====================================================================
+        // 2. ASISTENCIA (ENTRADA / SALIDA)
+        // =====================================================================
+        function populateEmployeeSelects() {
+            const options = employees.map(e => `<option value="${e.id}">${e.name} — ${e.dept}</option>`).join('');
+            document.getElementById('clock-employee-select').innerHTML = options;
+            document.getElementById('leave-emp-select').innerHTML = options;
+        }
+
+        function registerClockEvent(type) {
+            const empId = Number(document.getElementById('clock-employee-select').value);
+            const emp = employees.find(e => e.id === empId);
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (type === 'in') {
+                emp.checkIn = nowTime;
+                emp.checkOut = '--:--';
+                emp.status = 'present';
+                showToast('Entrada Registrada', `${emp.name} marcó entrada a las ${nowTime}.`);
+            } else {
+                emp.checkOut = nowTime;
+                emp.status = 'completed';
+                showToast('Salida Registrada', `${emp.name} culminó jornada a las ${nowTime}.`);
+            }
+            renderAttendanceTable();
+        }
+
+        function renderAttendanceTable() {
+            const presentCount = employees.filter(e => e.status === 'present' || e.status === 'completed').length;
+            const leaveCount = employees.filter(e => e.status === 'on_leave').length;
+            document.getElementById('kpi-total-staff').textContent = employees.length;
+            document.getElementById('kpi-present-today').textContent = presentCount;
+            document.getElementById('kpi-on-leave').textContent = leaveCount;
+
+            document.getElementById('attendance-table-body').innerHTML = employees.map(e => {
+                let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-400">Pendiente</span>`;
+                if (e.status === 'present') badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">● En Jornada</span>`;
+                else if (e.status === 'completed') badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-400">✓ Jornada Completa</span>`;
+                else if (e.status === 'on_leave') badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500">🌴 Vacaciones</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/60">
+                        <td class="py-3 px-4">
+                            <p class="font-bold">${e.name}</p>
+                            <p class="text-[11px] text-slate-500">${e.dept}</p>
+                        </td>
+                        <td class="py-3 px-4 font-mono font-bold text-emerald-500">${e.checkIn}</td>
+                        <td class="py-3 px-4 font-mono text-slate-400">${e.checkOut}</td>
+                        <td class="py-3 px-4">${badge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 3. VACACIONES Y PERMISOS (FLUJO APROBACIÓN)
+        // =====================================================================
+        function renderLeavesTable() {
+            const pendingCount = leaveRequests.filter(l => l.status === 'pending').length;
+            document.getElementById('pending-leaves-badge').textContent = pendingCount;
+
+            document.getElementById('leaves-table-body').innerHTML = leaveRequests.map(req => {
+                const emp = employees.find(e => e.id === req.empId);
+                let stBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500">⏳ Pendiente</span>`;
+                if (req.status === 'approved') stBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">✓ Aprobada</span>`;
+                if (req.status === 'rejected') stBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-500">✕ Rechazada</span>`;
+
+                let actions = `<span class="text-slate-400 italic">Procesada</span>`;
+                if (req.status === 'pending') {
+                    actions = hrRole === 'manager'
+                        ? `<button onclick="decideLeave(${req.id}, 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold mr-1">Aprobar</button>
+                           <button onclick="decideLeave(${req.id}, 'rejected')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-500 hover:bg-rose-600 hover:text-white font-bold">Rechazar</button>`
+                        : `<span class="text-amber-500 font-semibold">En revisión por Jefatura</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/60">
+                        <td class="py-3.5 px-4">
+                            <p class="font-bold">${emp.name}</p>
+                            <p class="text-[11px] text-slate-500">${emp.dept}</p>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold">${req.type}</td>
+                        <td class="py-3.5 px-4">
+                            <p class="font-mono">${req.dates} (${req.days}d)</p>
+                            <p class="text-[11px] text-slate-500">${req.reason}</p>
+                        </td>
+                        <td class="py-3.5 px-4 font-mono font-bold text-hr-500">${emp.vacationDays} días</td>
+                        <td class="py-3.5 px-4">${stBadge}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">${actions}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function decideLeave(reqId, decision) {
+            const req = leaveRequests.find(r => r.id === reqId);
+            const emp = employees.find(e => e.id === req.empId);
+            req.status = decision;
+
+            if (decision === 'approved' && req.type === 'Vacaciones Anuales') {
+                emp.vacationDays = Math.max(0, emp.vacationDays - req.days);
+            }
+            renderLeavesTable();
+            renderDirectoryGrid();
+            showToast(
+                decision === 'approved' ? 'Solicitud Aprobada' : 'Solicitud Rechazada',
+                decision === 'approved' ? `Se aprobaron ${req.days} días para ${emp.name} y se actualizó su saldo.` : `La solicitud de ${emp.name} fue rechazada.`
+            );
+        }
+
+        function openNewLeaveModal() {
+            document.getElementById('new-leave-modal').classList.remove('hidden');
+        }
+
+        function submitNewLeave(e) {
+            e.preventDefault();
+            const empId = Number(document.getElementById('leave-emp-select').value);
+            const type = document.getElementById('leave-type-select').value;
+            const days = Number(document.getElementById('leave-days-input').value);
+            const reason = document.getElementById('leave-reason-input').value.trim();
+
+            leaveRequests.unshift({
+                id: Date.now(),
+                empId,
+                type,
+                dates: 'Próxima semana',
+                days,
+                reason,
+                status: 'pending'
+            });
+
+            e.target.reset();
+            closeModal('new-leave-modal');
+            renderLeavesTable();
+            showToast('Solicitud Enviada', 'La petición entró en la bandeja de aprobación de Jefatura.');
+        }
+
+        // =====================================================================
+        // 4. NÓMINA Y RECIBOS DE PAGO PDF
+        // =====================================================================
+        function calculatePayrollRow(emp) {
+            const quincenaBase = emp.baseMonthly / 2;
+            const quincenaBonus = emp.bonus / 2;
+            const deductions = (quincenaBase * 0.045); // 4.5% SSO + FAOV simulado
+            const netPay = quincenaBase + quincenaBonus - deductions;
+            return { quincenaBase, quincenaBonus, deductions, netPay };
+        }
+
+        function renderPayrollTable() {
+            document.getElementById('payroll-table-body').innerHTML = employees.map(e => {
+                const p = calculatePayrollRow(e);
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/60">
+                        <td class="py-3.5 px-4 font-bold">${e.name}</td>
+                        <td class="py-3.5 px-4 text-slate-500">${e.role}</td>
+                        <td class="py-3.5 px-4 font-mono">$${p.quincenaBase.toFixed(2)}</td>
+                        <td class="py-3.5 px-4 font-mono text-emerald-500">+$${p.quincenaBonus.toFixed(2)}</td>
+                        <td class="py-3.5 px-4 font-mono text-rose-500">-$${p.deductions.toFixed(2)}</td>
+                        <td class="py-3.5 px-4 font-mono font-black text-sm text-hr-500">$${p.netPay.toFixed(2)}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button onclick="openPayslipModal(${e.id})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hr-500 hover:text-slate-950 font-bold transition-colors">
+                                Ver Recibo
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openPayslipModal(empId) {
+            const emp = employees.find(e => e.id === empId);
+            const p = calculatePayrollRow(emp);
+            document.getElementById('payslip-body').innerHTML = `
+                <div class="p-3 rounded-xl bg-slate-100 space-y-1">
+                    <p><strong>Colaborador:</strong> ${emp.name}</p>
+                    <p><strong>Cargo:</strong> ${emp.role} (${emp.dept})</p>
+                    <p><strong>Salario Mensual Base:</strong> $${emp.baseMonthly.toFixed(2)} USD</p>
+                </div>
+                <div class="border-t border-b border-slate-200 py-3 space-y-1.5 font-mono">
+                    <div class="flex justify-between"><span>Asignación Sueldo Quincenal:</span><span>$${p.quincenaBase.toFixed(2)}</span></div>
+                    <div class="flex justify-between text-emerald-700"><span>Bono Productividad / Asistencia:</span><span>+$${p.quincenaBonus.toFixed(2)}</span></div>
+                    <div class="flex justify-between text-rose-700"><span>Retenciones Legales (SSO / FAOV 4.5%):</span><span>-$${p.deductions.toFixed(2)}</span></div>
+                </div>
+                <div class="flex justify-between items-center font-mono text-sm font-black pt-1">
+                    <span>NETO A DEPOSITAR:</span>
+                    <span class="text-emerald-700">$${p.netPay.toFixed(2)} USD</span>
+                </div>
+            `;
+            document.getElementById('payslip-modal').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 5. DIRECTORIO POR DEPARTAMENTO
+        // =====================================================================
+        function renderDirectoryGrid() {
+            const dept = document.getElementById('directory-dept-filter').value;
+            const list = employees.filter(e => dept === 'all' || e.dept === dept);
+            document.getElementById('directory-grid').innerHTML = list.map(e => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-hr-500/10 text-hr-500">${e.dept}</span>
+                        <span class="font-mono text-[11px] text-slate-400">Ext. #${e.ext}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-base">${e.name}</h3>
+                        <p class="text-xs text-slate-500">${e.role}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                        <span class="font-mono text-slate-400">${e.email}</span>
+                        <span class="font-bold text-emerald-500">${e.vacationDays}d vac.</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchHrTab(tab) {
+            ['attendance', 'leaves', 'payroll', 'directory'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`htab-${t}`);
+                btn.className = t === tab
+                    ? 'px-3.5 py-1.5 rounded-xl bg-hr-500 text-slate-950 font-extrabold transition-colors flex items-center gap-1.5'
+                    : 'px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5';
+            });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(title, msg) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl border border-slate-700 text-xs space-y-0.5';
+            el.innerHTML = `<p class="font-extrabold text-hr-400">${title}</p><p class="text-slate-300">${msg}</p>`;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        window.onload = function() {
+            populateEmployeeSelects();
+            renderAttendanceTable();
+            renderLeavesTable();
+            renderPayrollTable();
+            renderDirectoryGrid();
+        };
+    </script>
+</body>
+</html>
